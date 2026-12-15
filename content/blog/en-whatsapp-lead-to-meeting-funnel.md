@@ -3,7 +3,7 @@ title: "How I built a lead-to-meeting funnel with Meta Lead Ads and WhatsApp"
 slug: whatsapp-lead-to-meeting-funnel
 lang: en
 translation: fr/blog/tunnel-meta-lead-ads-whatsapp
-description: "The 18-step WhatsApp automation that took a study abroad agency's lead-to-customer conversion from 2% to 5%, and how it keeps messaging costs down."
+description: "The 27-step WhatsApp automation that took a study abroad agency's lead-to-customer conversion from 2% to 5%, and how it keeps messaging costs down."
 date: 2026-12-14
 author: Mohamed Elhayyany
 tags: [automation, WhatsApp API, Meta Lead Ads, lead generation, Morocco]
@@ -26,7 +26,7 @@ WhatsApp was the obvious channel. In Morocco, it is where people reply.
 
 ## The flow, step by step
 
-The automation runs in the eGrow CRM and has 18 steps. In plain terms:
+The automation runs in the eGrow CRM and has 27 steps. In plain terms:
 
 1. **A lead fills in the Facebook or Instagram form.**
 2. **The CRM fetches their answers** and creates the contact, or updates it if they already exist, so nobody is duplicated.
@@ -40,14 +40,20 @@ If the details are correct:
 5. They receive **instructions to install Zoom**, so the meeting does not start with ten minutes of technical problems.
 6. The contact is tagged **#meet_confirmed**.
 7. The flow **waits until 15:00 the next day** and sends a reminder.
-8. It **waits until 20:50** and sends the meeting link.
+8. It **checks whether the meeting is today.** If it is not, it waits a day.
+9. It **waits until 20:50** and sends the meeting link.
 
 If something needs fixing:
 
 4. They receive a short message saying the team will contact them.
 5. The contact is tagged **#fix_info**, and the team calls them personally.
 
-That second branch matters more than it looks. Wrong phone numbers and mistyped details are one of the quiet ways leads get lost. Asking people to confirm their own information catches those errors on the first message instead of on a failed call.
+If they do not reply at all within 2 hours:
+
+4. The flow checks their status.
+5. If they are still silent, they receive a reminder to confirm their details.
+
+The "fix" branch matters more than it looks. Wrong phone numbers and mistyped details are one of the quiet ways leads get lost. Asking people to confirm their own information catches those errors on the first message instead of on a failed call.
 
 ## Keeping WhatsApp costs down
 

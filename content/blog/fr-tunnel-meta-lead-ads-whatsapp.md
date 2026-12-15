@@ -3,7 +3,7 @@ title: "Comment j'ai construit un tunnel de prise de rendez-vous avec Meta Lead 
 slug: tunnel-meta-lead-ads-whatsapp
 lang: fr
 translation: blog/whatsapp-lead-to-meeting-funnel
-description: "L'automatisation WhatsApp en 18 étapes qui a fait passer la conversion d'une agence d'études à l'étranger de 2 % à 5 %, tout en maîtrisant les coûts."
+description: "L'automatisation WhatsApp en 27 étapes qui a fait passer la conversion d'une agence d'études à l'étranger de 2 % à 5 %, tout en maîtrisant les coûts."
 date: 2026-12-14
 author: Mohamed Elhayyany
 tags: [automatisation, API WhatsApp, Meta Lead Ads, génération de leads, Maroc]
@@ -26,7 +26,7 @@ WhatsApp s'imposait. Au Maroc, c'est là que les gens répondent.
 
 ## Le parcours, étape par étape
 
-L'automatisation tourne dans le CRM eGrow et compte 18 étapes. Concrètement :
+L'automatisation tourne dans le CRM eGrow et compte 27 étapes. Concrètement :
 
 1. **Le lead remplit le formulaire Facebook ou Instagram.**
 2. **Le CRM récupère ses réponses** et crée le contact, ou le met à jour s'il existe déjà, pour éviter les doublons.
@@ -40,14 +40,20 @@ Si les informations sont correctes :
 5. Il reçoit **les instructions pour installer Zoom**, pour que le rendez-vous ne commence pas par dix minutes de problèmes techniques.
 6. Le contact reçoit le tag **#meet_confirmed**.
 7. Le parcours **attend 15 h le lendemain** et envoie un rappel.
-8. Il **attend 20 h 50** et envoie le lien de la réunion.
+8. Il **vérifie si le rendez-vous a lieu aujourd'hui.** Sinon, il attend un jour.
+9. Il **attend 20 h 50** et envoie le lien de la réunion.
 
 Si une information doit être corrigée :
 
 4. Il reçoit un court message indiquant que l'équipe va le contacter.
 5. Le contact reçoit le tag **#fix_info**, et l'équipe l'appelle personnellement.
 
-Cette deuxième branche compte plus qu'il n'y paraît. Les numéros erronés et les informations mal saisies font partie des façons discrètes de perdre des leads. Demander aux gens de confirmer leurs propres informations permet de repérer ces erreurs dès le premier message, plutôt qu'au moment d'un appel qui n'aboutit pas.
+S'il ne répond pas du tout dans les 2 heures :
+
+4. Le parcours vérifie son statut.
+5. S'il est toujours silencieux, il reçoit un rappel pour confirmer ses informations.
+
+La branche « correction » compte plus qu'il n'y paraît. Les numéros erronés et les informations mal saisies font partie des façons discrètes de perdre des leads. Demander aux gens de confirmer leurs propres informations permet de repérer ces erreurs dès le premier message, plutôt qu'au moment d'un appel qui n'aboutit pas.
 
 ## Maîtriser les coûts WhatsApp
 
