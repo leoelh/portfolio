@@ -541,6 +541,7 @@ main {
   transition: border-color var(--dur-fast) ease;
 }
 
+.card h2,
 .card h3 {
   font-size: var(--fs-lg);
   margin-bottom: var(--space-3);
@@ -570,6 +571,7 @@ main {
   border-radius: inherit;
 }
 
+h2 > .card__stretch,
 h3 > .card__stretch {
   color: var(--text);
   text-decoration: none;
@@ -577,6 +579,7 @@ h3 > .card__stretch {
 
 @media (hover: hover) {
   .card--link:hover { border-color: var(--accent); }
+  .card--link:hover h2 > .card__stretch,
   .card--link:hover h3 > .card__stretch { color: var(--accent-text); }
 }
 
@@ -1197,14 +1200,21 @@ main > .hero {
   font-size: var(--fs-sm);
 }
 
+/* Optional line under a role (About page). The home page has none. */
+.timeline__desc {
+  color: var(--body);
+  font-size: var(--fs-sm);
+}
+
 @media (min-width: 48rem) {
   .timeline li {
     grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 16rem);
-    gap: var(--space-5);
+    gap: var(--space-1) var(--space-5);
     align-items: baseline;
   }
 
   .timeline__org { text-align: right; }
+  .timeline__desc { grid-column: 2 / -1; }
 }
 
 /* People */
@@ -1258,7 +1268,8 @@ main > .hero {
    Shared by every page under /work/<case>/: breadcrumb, header, facts
    bar, numbered sections, steps, the who-goes-where diagram, the big
    result, the call to action band and the next-case link. */
-main.cs {
+main.cs,
+main.page {
   padding-block: var(--space-5) 0;
 }
 
@@ -1578,6 +1589,7 @@ main.cs {
 }
 
 /* A title-only card has no space left under its heading */
+.card h2:last-child,
 .card h3:last-child {
   margin-bottom: 0;
 }
@@ -1745,4 +1757,187 @@ main > * {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+
+/* ---------- 11. Work, About and Contact pages ---------- */
+
+/* Text only screen readers hear, such as "opens in a new tab" */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The band is the last thing on these pages: room before the footer */
+main.page > .cs-cta:last-child {
+  padding-bottom: var(--space-8);
+}
+
+.cs-summary + .cs-note {
+  margin: var(--space-4) 0 0;
+  color: var(--muted);
+}
+
+/* About: intro with the two photos */
+.about-intro {
+  display: grid;
+  gap: var(--space-7);
+  align-items: center;
+  padding-block: var(--space-7) var(--space-5);
+}
+
+.about-intro h1 {
+  max-width: 48rem;
+  margin-bottom: var(--space-5);
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+}
+
+.about-intro__text p {
+  max-width: 38rem;
+  font-size: var(--fs-lg);
+}
+
+.about-intro__text p:last-child {
+  margin-bottom: 0;
+}
+
+/* The desk photo behind, the mirror photo pinned over its corner */
+.photo-stack {
+  position: relative;
+  width: 100%;
+  max-width: 24rem;
+  margin-inline: auto;
+  padding-bottom: 16%;
+}
+
+.snap {
+  position: relative;
+  width: 84%;
+  margin: 0;
+  padding: 12px 12px 52px;
+  background: var(--polaroid);
+  box-shadow: var(--paper-shadow);
+  rotate: -2deg;
+}
+
+.snap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+.snap--small {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  bottom: 0;
+  width: 44%;
+  padding: 8px 8px 40px;
+  rotate: 4deg;
+}
+
+.snap__caption {
+  position: absolute;
+  left: 18px;
+  bottom: 12px;
+  color: var(--polaroid-ink);
+  font: 700 28px / 1 var(--font-hand);
+}
+
+.snap--small .snap__caption {
+  left: 0;
+  right: 0;
+  bottom: 9px;
+  font-size: 22px;
+  text-align: center;
+}
+
+@media (min-width: 56rem) {
+  .about-intro {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: var(--space-8);
+  }
+}
+
+/* About: languages and tools side by side on wide screens */
+.about-pair {
+  display: grid;
+  gap: var(--space-7);
+}
+
+.about-pair .section__head {
+  margin-bottom: var(--space-5);
+}
+
+@media (min-width: 56rem) {
+  .about-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-8); }
+}
+
+/* Contact: one coral card, then four plain ones */
+.contact-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0 0 var(--space-8);
+  padding: 0;
+  list-style: none;
+}
+
+.contact-card h2 {
+  margin: 0;
+  font-size: var(--fs-xl);
+}
+
+.contact-card h2::after {
+  content: "\00a0\2192" / "";
+  color: var(--accent-text);
+}
+
+.contact-card p {
+  margin: var(--space-2) 0 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
+.contact-card--primary {
+  padding-block: var(--space-6);
+  background: var(--brand);
+  border-color: var(--brand);
+}
+
+.contact-card--primary h2 {
+  font-size: var(--fs-2xl);
+}
+
+.contact-card--primary h2 > .card__stretch,
+.contact-card--primary h2::after {
+  color: var(--on-brand);
+}
+
+.contact-card--primary a:focus-visible {
+  outline-color: var(--on-brand);
+}
+
+@media (hover: hover) {
+  .contact-card--primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .card--link.contact-card--primary:hover h2 > .card__stretch {
+    color: var(--on-brand);
+  }
+}
+
+@media (min-width: 40rem) {
+  .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .contact-card--primary { grid-column: 1 / -1; }
 }

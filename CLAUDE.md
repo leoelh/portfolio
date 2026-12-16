@@ -34,8 +34,10 @@ When compacting, keep only: current task, decisions made, files changed, and ope
 - Plain HTML, CSS, and vanilla JavaScript only. No frameworks, no npm, no build.
 - No CDN links except Google Fonts. Inter Tight and JetBrains Mono on every
   page. **Caveat (600, 700) is used ONLY for the handwritten captions and
-  sticky-note lines in the home hero**, and only the two home pages load
-  it, together with Inter Tight 900 for the note numbers.
+  sticky-note lines in the home hero, and for the two photo captions on
+  the About page.** Only the home and about pages (EN and FR) load it.
+  The home pages load Caveat 600 and 700, together with Inter Tight 900
+  for the note numbers; the about pages load Caveat 700 only.
 - One shared stylesheet, `css/site.css`, and one small script, `js/site.js`.
   `site.js` does two things only: the theme toggle and the mobile menu.
   Do not grow it into anything else without asking.
