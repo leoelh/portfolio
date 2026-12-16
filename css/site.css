@@ -1434,6 +1434,10 @@ main.cs {
   list-style: none;
 }
 
+.flow:last-child {
+  margin-bottom: 0;
+}
+
 .flow__row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr) 1.75rem;
@@ -1556,6 +1560,21 @@ main.cs {
     left: auto;
     transform: translateY(-50%) rotate(45deg);
   }
+}
+
+/* Diagram, even variant: no tick or cross, short labels, equal boxes,
+   side by side at every width. */
+.flow--even .flow__row {
+  grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr);
+}
+
+.flow--even .flow__where {
+  font-weight: 500;
+}
+
+/* Cards inside a case study section keep body-size text */
+.cs-section .card p {
+  font-size: var(--fs-base);
 }
 
 /* A figure inside a section: rounded, bordered, opens full size */
