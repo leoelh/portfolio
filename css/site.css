@@ -54,6 +54,7 @@
   --tape-coral: rgba(255, 75, 50, 0.55);
   --tape-grey: rgba(160, 162, 160, 0.55);
   --paper-shadow: 0 1px 2px rgba(23, 25, 28, 0.1), 0 8px 20px rgba(23, 25, 28, 0.12);
+  --lift-shadow: 0 14px 28px -12px rgba(23, 25, 28, 0.28);
 
   /* Type */
   --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -99,6 +100,8 @@
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-pop: cubic-bezier(0.34, 1.5, 0.64, 1);
   --fade-shift: 8px;
+  --dur-lift: 300ms;
+  --reveal-shift: 16px;
 }
 
 /* ---------- 2. Tokens, dark ---------- */
@@ -135,6 +138,7 @@
 
   --grid-line: rgba(255, 255, 255, 0.05);
   --paper-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 24px rgba(0, 0, 0, 0.45);
+  --lift-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.7);
 }
 
 /* ---------- 3. Base ---------- */
@@ -232,6 +236,12 @@ pre {
   max-width: var(--maxw);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* From 1440px the page widens, so a big monitor is not half empty.
+   Long text keeps --maxw-text and stays easy to read. */
+@media (min-width: 90rem) {
+  :root { --maxw: 84rem; }
 }
 
 main {
@@ -360,6 +370,7 @@ main {
 
 @media (hover: hover) {
   .site-nav a:hover { color: var(--accent-text); }
+  .site-nav a:hover::after { transform: scaleX(1); }
 }
 
 .nav-toggle {
@@ -400,6 +411,30 @@ main {
     display: flex;
     gap: var(--space-5);
     padding: 0;
+  }
+
+  /* A coral underline that draws in from the left on hover, and stays
+     under the current page. */
+  .site-nav a {
+    position: relative;
+  }
+
+  .site-nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.55rem;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-lift) var(--ease);
+  }
+
+  .site-nav a[aria-current="page"]::after {
+    transform: scaleX(1);
   }
 
   .js .nav-toggle {
@@ -465,7 +500,9 @@ main {
   font-weight: 600;
   font-size: var(--fs-sm);
   text-decoration: none;
-  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease;
+  position: relative;
+  isolation: isolate;
+  transition: background-color var(--dur-fast) ease, border-color var(--dur-fast) ease, color var(--dur-fast) ease, transform var(--dur-lift) var(--ease);
 }
 
 .btn--primary {
@@ -538,7 +575,33 @@ main {
   background: var(--surface);
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius);
-  transition: border-color var(--dur-fast) ease;
+  transition: border-color var(--dur-fast) ease, transform var(--dur-lift) var(--ease);
+}
+
+.card--link {
+  isolation: isolate;
+}
+
+/* Hover lift: buttons and link cards rise and their shadow fades in.
+   The shadow sits on its own layer, so only opacity animates. */
+.btn::before,
+.card--link::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  box-shadow: var(--lift-shadow);
+  opacity: 0;
+  transition: opacity var(--dur-lift) var(--ease);
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); }
+  .card--link:hover { transform: translateY(-4px) scale(1.02); }
+  .btn:hover::before,
+  .card--link:hover::before { opacity: 1; }
 }
 
 .card h2,
@@ -948,10 +1011,26 @@ main.home {
   }
 }
 
+/* From 1440px the board grows with the wider page. Everything on it is
+   in percentages and cqw, so it scales as one piece. */
+@media (min-width: 90rem) {
+  .board {
+    max-width: 980px;
+  }
+}
+
 /* Entrance: plays once on load, off under reduced motion. Centre
-   polaroid, desk polaroid, the four notes 0.15s apart, then the lines. */
+   polaroid, desk polaroid, the four notes 0.15s apart, then the lines.
+   After it, the pieces float a few pixels on slow loops, each out of
+   step with the others, and a note lifts and straightens on hover.
+   site.js moves the whole board a few pixels with the mouse. */
 main > .hero {
   animation: none;
+}
+
+@keyframes board-float {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
 }
 
 @keyframes board-pop {
@@ -971,17 +1050,35 @@ main > .hero {
 
   .polaroid,
   .note {
-    animation: board-pop 0.4s var(--ease-pop) var(--d, 0s) both;
+    animation:
+      board-pop 0.4s var(--ease-pop) var(--d, 0s) backwards,
+      board-float var(--f, 8s) ease-in-out var(--fd, 0s) infinite alternate;
   }
 
-  .note { animation-duration: 0.3s; }
+  .note {
+    animation-duration: 0.3s, var(--f, 8s);
+    transition: translate var(--dur-lift) var(--ease), rotate var(--dur-lift) var(--ease), scale var(--dur-lift) var(--ease);
+  }
 
-  .polaroid--main { --d: 0.1s; }
-  .polaroid--desk { --d: 0.3s; }
-  .note--1 { --d: 0.55s; }
-  .note--2 { --d: 0.7s; }
-  .note--3 { --d: 0.85s; }
-  .note--4 { --d: 1s; }
+  .polaroid--main { --d: 0.1s; --f: 9s; --fd: -3s; }
+  .polaroid--desk { --d: 0.3s; --f: 7.5s; --fd: -6s; }
+  .note--1 { --d: 0.55s; --f: 7s; --fd: -1s; }
+  .note--2 { --d: 0.7s; --f: 8.5s; --fd: -5s; }
+  .note--3 { --d: 0.85s; --f: 6.5s; --fd: -2.5s; }
+  .note--4 { --d: 1s; --f: 8s; --fd: -4s; }
+
+  .board {
+    transition: transform 0.8s var(--ease);
+  }
+
+  @media (hover: hover) {
+    .note:hover {
+      z-index: 3;
+      translate: 0 -6px;
+      rotate: 0deg;
+      scale: 1.04;
+    }
+  }
 
   .board__draw {
     animation: board-draw 0.45s ease-out var(--d, 1.2s) both;
@@ -1721,7 +1818,10 @@ main.page {
   .next-case a:hover .next-case__title { color: var(--accent-text); }
 }
 
-/* ---------- 9. Motion: one fade-in, nothing else ---------- */
+/* ---------- 9. Motion ----------
+   Load fade, scroll reveal, count-up, hover lift and the home footprint
+   trail. Only transform and opacity animate. Everything is switched off
+   under prefers-reduced-motion (the last block of this section). */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -1737,16 +1837,83 @@ main > * {
   animation: fade-in var(--dur) var(--ease) both;
 }
 
-/* Sections below the fold fade in once as they scroll into view. CSS
-   only: browsers without scroll-driven animations show them at once. */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .reveal {
-      animation: fade-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 35%;
-    }
-  }
+/* Scroll reveal. site.js marks content that starts below the first
+   screen with .rv (hidden, 16px low), swaps it to .rv-in as it enters,
+   cards in a row 80ms apart (--i), then settles it as .rv-done. Without
+   JavaScript, or under reduced motion, nothing is ever hidden. */
+.rv,
+.rv-in,
+.rv-done {
+  animation: none;
+}
+
+.rv {
+  opacity: 0;
+  transform: translateY(var(--reveal-shift));
+}
+
+.rv-in {
+  transition:
+    opacity 600ms var(--ease) calc(var(--i, 0) * 80ms),
+    transform 600ms var(--ease) calc(var(--i, 0) * 80ms);
+}
+
+/* Count-up: the final figure keeps its place (invisible, still read by
+   screen readers) while a copy on top counts up, so nothing shifts. */
+.count {
+  position: relative;
+}
+
+.count > .count__final {
+  opacity: 0;
+}
+
+.count__run {
+  position: absolute;
+  inset: 0;
+  white-space: nowrap;
+}
+
+/* Footprint trail, home page only. site.js draws an SVG behind the
+   sections: prints placed along a path that walks down the margins and
+   crosses in the gaps between sections, so it never runs under text. */
+.home {
+  position: relative;
+}
+
+.home > .hero > .hero__inner,
+.home > .section {
+  position: relative;
+  z-index: 1;
+}
+
+.trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+  overflow: visible;
+  pointer-events: none;
+  animation: none;
+}
+
+.trail__print {
+  fill: var(--text);
+  opacity: 0;
+  transform: scale(0.6);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 220ms ease-out, transform 220ms var(--ease-pop);
+}
+
+.trail__print.is-on {
+  opacity: 0.12;
+  transform: none;
+}
+
+.trail__print.is-new {
+  fill: var(--accent);
+  opacity: 0.9;
 }
 
 @media (prefers-reduced-motion: reduce) {

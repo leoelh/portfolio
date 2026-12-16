@@ -39,21 +39,44 @@ When compacting, keep only: current task, decisions made, files changed, and ope
   The home pages load Caveat 600 and 700, together with Inter Tight 900
   for the note numbers; the about pages load Caveat 700 only.
 - One shared stylesheet, `css/site.css`, and one small script, `js/site.js`.
-  `site.js` does two things only: the theme toggle and the mobile menu.
-  Do not grow it into anything else without asking.
+  `site.js` does the theme toggle, the mobile menu and the motion below
+  (scroll reveal, count-up, hero parallax, footprint trail). Do not grow
+  it into anything else without asking.
 - Links are root-relative clean URLs (`/about/`, `/fr/about/`). The site is
   previewed through a local server, not by double-clicking a file.
 - Mobile first, correct at 375px.
 - All colours and spacing as CSS custom properties.
 - Semantic HTML, meaningful `alt` text, skip-to-content link.
-- **`prefers-reduced-motion` is respected.** Motion is minimal: one
-  fade-in and simple hover states. No hero morph, no cursor trail, no
-  drag, no intro animation. Under reduced motion every animation and
-  transition is switched off.
-- **One exception: the home hero entrance.** On page load the polaroids
-  and sticky notes pop in one after another and the dotted lines draw,
-  under 2 seconds in total. It plays once, never loops, and is fully off
-  under `prefers-reduced-motion`. Everywhere else, motion stays as above.
+- **Motion: alive, but professional and fast.** The site moves, gently.
+  What moves, and nothing else:
+  - **Load:** one fade-in of the page content.
+  - **Scroll reveal:** sections and cards that start below the first
+    screen fade in and rise 16px as they enter, cards in a row 80ms
+    apart. Content already on screen is never hidden. Without JS,
+    everything simply shows.
+  - **Count-up:** figures marked `data-count` (home numbers and hero
+    notes, case study results, EN and FR) count up once from zero when
+    they appear. The final figure keeps its space, so nothing shifts,
+    and screen readers hear only the final value.
+  - **Home hero:** the entrance (polaroids and notes pop in, dotted
+    lines draw, under 2 seconds, once). Then the pieces float a few
+    pixels on slow loops, the board follows the mouse by a few pixels
+    (wide screens with a mouse only), and a note lifts and straightens
+    on hover.
+  - **Hover:** buttons and link cards lift with a soft shadow, link
+    cards also grow 2%; nav links get a coral underline that draws in.
+  - **Footprint trail (home only):** shoe prints walk from the hero
+    board to the contact band as the page scrolls, down the side
+    margins and across the empty gaps between sections, never under
+    text. Newest print coral, older ones faint. Straight line in the
+    left margin on a phone.
+- **Motion limits.** Only `transform` and `opacity` animate (a shadow
+  fades in on its own layer, it is never animated itself). Small
+  distances, nothing loops except the hero float, no libraries (CSS
+  transitions, IntersectionObserver and `requestAnimationFrame`). No
+  layout shift. **Under `prefers-reduced-motion` all of it is off:**
+  every animation and transition stops, nothing is hidden, figures show
+  their final value, and the footprint trail shows whole and static.
 - Dark mode: `data-theme` on `<html>`, saved in `localStorage` under the
   key `theme`. With no saved choice it follows the visitor's system
   setting. A small inline script in each `<head>` applies it before the

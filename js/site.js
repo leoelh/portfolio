@@ -1,6 +1,9 @@
-/* site.js: theme toggle and mobile menu. Nothing else lives here.
+/* site.js: theme toggle, mobile menu and motion (scroll reveal, count-up,
+   hero parallax, home footprint trail). No libraries.
    The saved theme is applied earlier, by the small inline script in each
-   page's <head>, so the page never flashes the wrong colours. */
+   page's <head>, so the page never flashes the wrong colours.
+   Motion only ever changes transform and opacity, and none of it runs
+   under prefers-reduced-motion. */
 (function () {
   'use strict';
 
@@ -43,21 +46,371 @@
   /* ---------- Mobile menu ---------- */
   var menuBtn = document.querySelector('.nav-toggle');
   var nav = document.getElementById('site-nav');
-  if (!menuBtn || !nav) return;
 
-  function setOpen(open) {
-    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    nav.classList.toggle('is-open', open);
+  if (menuBtn && nav) {
+    var setOpen = function (open) {
+      menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      nav.classList.toggle('is-open', open);
+    };
+
+    menuBtn.addEventListener('click', function () {
+      setOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        menuBtn.focus();
+      }
+    });
   }
 
-  menuBtn.addEventListener('click', function () {
-    setOpen(menuBtn.getAttribute('aria-expanded') !== 'true');
-  });
+  /* ---------- Motion ---------- */
+  var mq = function (q) { return window.matchMedia ? window.matchMedia(q).matches : false; };
+  var reduce = mq('(prefers-reduced-motion: reduce)');
+  var hasIO = 'IntersectionObserver' in window;
+  var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      menuBtn.focus();
+  /* Scroll reveal: sections and cards that start below the first screen
+     fade and rise as they enter; cards entering together are staggered.
+     Content already on screen is never hidden, so nothing flashes. */
+  function reveal() {
+    if (reduce || !hasIO) return;
+    var sel = ['.reveal', '.grid > *', '.numbers > *', '.playbook__row', '.timeline > *', '.contact-grid > *', '.facts > *']
+      .map(function (s) { return 'main ' + s; }).join(',');
+    var fold = window.innerHeight * 0.92;
+    var io = new IntersectionObserver(function (entries) {
+      var groups = [];
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var el = e.target;
+        var g = null;
+        for (var k = 0; k < groups.length; k++) if (groups[k].p === el.parentNode) g = groups[k];
+        if (!g) { g = { p: el.parentNode, n: 0 }; groups.push(g); }
+        var i = Math.min(g.n++, 5);
+        io.unobserve(el);
+        el.style.setProperty('--i', i);
+        el.classList.remove('rv');
+        el.classList.add('rv-in');
+        setTimeout(function () {
+          el.classList.remove('rv-in');
+          el.classList.add('rv-done');
+          el.style.removeProperty('--i');
+        }, 650 + i * 80);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+
+    each(document.querySelectorAll(sel), function (el) {
+      if (el.getBoundingClientRect().top < fold) return;
+      el.classList.add('rv');
+      io.observe(el);
+    });
+  }
+
+  /* Count-up: figures marked data-count count up once from zero when they
+     come into view. "10,000", "10 000", "$50k+" and "2% to 5%" all keep
+     their own separators, prefixes and suffixes. */
+  function countUp() {
+    var els = document.querySelectorAll('[data-count]');
+    if (!els.length || reduce || !hasIO) return;
+    var NUM = /\d{1,3}(?:[,  ]\d{3})+|\d+/g;
+
+    function fmt(n, sep) {
+      var s = String(n);
+      return sep ? s.replace(/\B(?=(\d{3})+(?!\d))/g, sep) : s;
     }
-  });
+
+    function run(el) {
+      var text = el.getAttribute('data-final');
+      var out = el.querySelector('.count__run');
+      var nums = [];
+      text.replace(NUM, function (m) {
+        var sep = (m.match(/[,  ]/) || [''])[0];
+        nums.push({ v: parseInt(m.replace(/\D/g, ''), 10), sep: sep });
+        return m;
+      });
+      var start = null;
+      var dur = 1400;
+      function frame(t) {
+        if (start === null) start = t;
+        var p = Math.min(1, (t - start) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        var k = 0;
+        out.textContent = text.replace(NUM, function () {
+          var n = nums[k++];
+          return fmt(Math.round(n.v * e), n.sep);
+        });
+        if (p < 1) requestAnimationFrame(frame);
+        else {
+          el.classList.remove('count');
+          out.parentNode.removeChild(out);
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        run(e.target);
+      });
+    }, { threshold: 0.6 });
+
+    each(els, function (el) {
+      var text = el.textContent;
+      var fin = document.createElement('span');
+      var out = document.createElement('span');
+      fin.className = 'count__final';
+      fin.textContent = text;
+      out.className = 'count__run';
+      out.setAttribute('aria-hidden', 'true');
+      out.textContent = text.replace(NUM, '0');
+      el.setAttribute('data-final', text);
+      el.textContent = '';
+      el.appendChild(fin);
+      el.appendChild(out);
+      el.classList.add('count');
+      io.observe(el);
+    });
+  }
+
+  /* Hero parallax: on a wide screen with a mouse, the board follows the
+     pointer by a few pixels. One update per frame, only while it moves. */
+  function parallax() {
+    var hero = document.querySelector('.hero');
+    var board = hero && hero.querySelector('.board');
+    if (!board || reduce || !mq('(hover: hover) and (pointer: fine)')) return;
+    var x = 0;
+    var y = 0;
+    var raf = 0;
+    function draw() {
+      raf = 0;
+      board.style.transform = 'translate3d(' + (x * 14).toFixed(1) + 'px,' + (y * 10).toFixed(1) + 'px,0)';
+    }
+    hero.addEventListener('mousemove', function (e) {
+      if (!mq('(min-width: 68.75rem)')) return;
+      var r = hero.getBoundingClientRect();
+      x = (e.clientX - r.left) / r.width - 0.5;
+      y = (e.clientY - r.top) / r.height - 0.5;
+      if (!raf) raf = requestAnimationFrame(draw);
+    });
+    hero.addEventListener('mouseleave', function () {
+      x = 0;
+      y = 0;
+      if (!raf) raf = requestAnimationFrame(draw);
+    });
+  }
+
+  /* Footprint trail (home only): shoe prints along an invisible path from
+     the hero board down to the contact band. On desktop the path walks
+     down the side margins and crosses the page in the empty gaps before
+     Work, the playbook, the blog and the contact band; on a phone it is
+     a straight line in the left margin. Prints appear one by one as the
+     page scrolls and leave in reverse when it scrolls back. The newest is
+     coral; older ones fade into the text colour. */
+  function trail() {
+    var main = document.querySelector('main.home');
+    if (!main || !document.createElementNS || !window.SVGPathElement) return;
+
+    var NS = 'http://www.w3.org/2000/svg';
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'trail');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    /* One right shoe, toe up, centred on 0,0 and 18 units long: a sole
+       and a heel. Left prints are the same shape mirrored. */
+    svg.innerHTML =
+      '<defs><symbol id="trail-print" overflow="visible">' +
+      '<path d="M0.8 -9C3.9 -9 4.9 -5.6 4.4 -2.6C4 0 2.5 1.8 0.2 1.8C-2 1.8 -3.1 0.3 -3.3 -2C-3.5 -5.2 -2.7 -9 0.8 -9Z"/>' +
+      '<path d="M0.2 3.6C2.3 3.6 3 5 3 6.5C3 8.2 1.8 9 0.2 9C-1.4 9 -2.6 8.2 -2.6 6.5C-2.6 5 -1.9 3.6 0.2 3.6Z"/>' +
+      '</symbol></defs><path class="trail__path" fill="none" stroke="none"/><g></g>';
+    main.appendChild(svg);
+
+    var path = svg.querySelector('.trail__path');
+    var group = svg.querySelector('g');
+    var prints = [];
+    var at = [];
+    var shown = 0;
+    var mainTop = 0;
+    var raf = 0;
+
+    function pos(el) {
+      var x = 0;
+      var y = 0;
+      while (el && el !== main) {
+        x += el.offsetLeft;
+        y += el.offsetTop;
+        el = el.offsetParent;
+      }
+      return { x: x, y: y };
+    }
+
+    function section(id) {
+      return main.querySelector('[aria-labelledby="' + id + '"]');
+    }
+
+    /* The empty middle between a section's previous neighbour's last
+       content and its own first content. */
+    function gapBefore(sec) {
+      var prev = sec && sec.previousElementSibling;
+      if (!prev || !prev.lastElementChild || !sec.firstElementChild) return null;
+      var a = pos(prev.lastElementChild).y + prev.lastElementChild.offsetHeight;
+      var b = pos(sec.firstElementChild).y;
+      return (a + b) / 2;
+    }
+
+    /* A polyline with rounded corners. */
+    function rounded(pts, R) {
+      var d = 'M' + pts[0][0] + ' ' + pts[0][1];
+      for (var i = 1; i < pts.length - 1; i++) {
+        var a = pts[i - 1];
+        var p = pts[i];
+        var c = pts[i + 1];
+        var l1 = Math.hypot(p[0] - a[0], p[1] - a[1]);
+        var l2 = Math.hypot(c[0] - p[0], c[1] - p[1]);
+        if (!l1 || !l2) continue;
+        var r = Math.min(R, l1 / 2, l2 / 2);
+        d += ' L' + (p[0] - (p[0] - a[0]) / l1 * r) + ' ' + (p[1] - (p[1] - a[1]) / l1 * r) +
+          ' Q' + p[0] + ' ' + p[1] + ' ' +
+          (p[0] + (c[0] - p[0]) / l2 * r) + ' ' + (p[1] + (c[1] - p[1]) / l2 * r);
+      }
+      var z = pts[pts.length - 1];
+      return d + ' L' + z[0] + ' ' + z[1];
+    }
+
+    function build() {
+      var W = main.clientWidth;
+      var H = main.scrollHeight;
+      var board = main.querySelector('.board');
+      var band = main.querySelector('.contact-band');
+      var first = main.querySelector('.home > .section');
+      if (!board || !band || !first) return;
+
+      var cs = getComputedStyle(first);
+      var fx = pos(first).x;
+      var left = fx + parseFloat(cs.paddingLeft);
+      var right = fx + first.offsetWidth - parseFloat(cs.paddingRight);
+      var b = pos(board);
+      var bx = b.x + board.offsetWidth / 2;
+      var bBottom = b.y + board.offsetHeight;
+      var bandPos = pos(band);
+      var bandTop = bandPos.y;
+      var phone = W < 768;
+      var pts;
+
+      if (phone) {
+        var x = left / 2;
+        pts = [[x, bBottom + 20], [x, bandTop - 12]];
+      } else {
+        var hero = main.querySelector('.hero');
+        var heroBottom = pos(hero).y + hero.offsetHeight;
+        var L = left - Math.min(56, left / 2);
+        var R = right + Math.min(56, (W - right) / 2);
+        var yH = Math.min(bBottom + 32, heroBottom - 20);
+        pts = [[bx, bBottom + 6], [bx, yH], [L, yH]];
+        var side = L;
+        ['work-h', 'playbook-h', 'blog-h'].forEach(function (id) {
+          var g = gapBefore(section(id));
+          if (g === null) return;
+          var to = side === L ? R : L;
+          pts.push([side, g], [to, g]);
+          side = to;
+        });
+        var gc = gapBefore(band.closest('section'));
+        var cx = bandPos.x + band.offsetWidth / 2;
+        if (gc !== null) pts.push([side, gc], [cx, gc]);
+        pts.push([cx, bandTop - 12]);
+      }
+
+      svg.setAttribute('width', W);
+      svg.setAttribute('height', H);
+      svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+      path.setAttribute('d', rounded(pts, 40));
+
+      var len = path.getTotalLength();
+      var step = phone ? 30 : 50;
+      var size = phone ? 11 : 18;
+      var off = phone ? 3.5 : 6;
+      var k = size / 18;
+      var frag = document.createDocumentFragment();
+      var last = -Infinity;
+      prints = [];
+      at = [];
+      shown = 0;
+      group.textContent = '';
+
+      for (var s = step / 2, i = 0; s < len; s += step, i++) {
+        var p = path.getPointAtLength(s);
+        var a = path.getPointAtLength(Math.max(0, s - 1));
+        var c = path.getPointAtLength(Math.min(len, s + 1));
+        var ang = Math.atan2(c.y - a.y, c.x - a.x);
+        var foot = i % 2 ? 1 : -1;
+        var px = p.x - Math.sin(ang) * off * foot;
+        var py = p.y + Math.cos(ang) * off * foot;
+        var g = document.createElementNS(NS, 'g');
+        g.setAttribute('transform',
+          'translate(' + px.toFixed(1) + ' ' + py.toFixed(1) + ') rotate(' +
+          (ang * 180 / Math.PI + 90).toFixed(1) + ') scale(' + (k * foot).toFixed(3) + ' ' + k.toFixed(3) + ')');
+        var u = document.createElementNS(NS, 'use');
+        u.setAttribute('href', '#trail-print');
+        u.setAttribute('class', 'trail__print');
+        g.appendChild(u);
+        frag.appendChild(g);
+        prints.push(u);
+        /* Steps across a gap share one height; give each its own scroll
+           point so they still appear one at a time. */
+        last = Math.max(py, last + 8);
+        at.push(last);
+      }
+      group.appendChild(frag);
+      mainTop = main.getBoundingClientRect().top + window.pageYOffset;
+
+      if (reduce) {
+        prints.forEach(function (u) { u.classList.add('is-on'); });
+      } else {
+        update();
+      }
+    }
+
+    function update() {
+      raf = 0;
+      var t = window.pageYOffset + window.innerHeight * 0.85 - mainTop;
+      var n = shown;
+      while (n < prints.length && at[n] <= t) n++;
+      while (n > 0 && at[n - 1] > t) n--;
+      var lo = Math.max(0, Math.min(shown, n) - 10);
+      var hi = Math.max(shown, n);
+      for (var i = lo; i < hi; i++) {
+        var u = prints[i];
+        var on = i < n;
+        var age = n - 1 - i;
+        u.classList.toggle('is-on', on);
+        u.classList.toggle('is-new', on && age === 0);
+        u.style.opacity = on && age > 0 ? String(Math.max(0.12, 0.42 - age * 0.035)) : '';
+      }
+      shown = n;
+    }
+
+    var timer = 0;
+    function rebuild() {
+      clearTimeout(timer);
+      timer = setTimeout(build, 150);
+    }
+
+    if (window.ResizeObserver) new ResizeObserver(rebuild).observe(main);
+    else window.addEventListener('resize', rebuild);
+    build();
+
+    if (!reduce) {
+      window.addEventListener('scroll', function () {
+        if (!raf) raf = requestAnimationFrame(update);
+      }, { passive: true });
+    }
+  }
+
+  reveal();
+  countUp();
+  parallax();
+  trail();
 })();
