@@ -49,7 +49,7 @@ For a study abroad agency, I built a 27-step WhatsApp flow that takes a lead fro
 
 ## The result
 
-Owning the whole journey is how I got results at every step: more than $50k in ad spend managed, 150+ sales closed in under 3 months, a large account saved and still a client 8+ months later, and a conversion rate that went from 2% to 5%.
+Owning the whole journey is how I got results at every step: more than $50k in ad spend managed, 150+ sales closed in under 3 months, a large account saved and still a client a year later, and a conversion rate that went from 2% to 5%.
 
 Each of those came from the same idea. When one person sees the whole journey, every step is built for the one after it.
 

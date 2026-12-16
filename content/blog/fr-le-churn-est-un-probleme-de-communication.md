@@ -33,7 +33,7 @@ J'ai expliqué au responsable comment fonctionnait la priorité et pourquoi les 
 
 Pas de remise. Pas de nouvelle fonctionnalité.
 
-Ce compte est toujours actif, plus de huit mois après.
+Ce compte est toujours actif, un an après.
 
 ## Pourquoi ça arrive si souvent
 

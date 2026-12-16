@@ -37,7 +37,7 @@ La plupart des entreprises ne pensent qu'à une ou deux cases, en général la p
 
 ## Après : transformer des clients en fans
 
-**7. Offrir une expérience remarquable.** La vente n'est pas la fin. Chaque nouveau client eGrow avait une réunion de mise en place, pour que la plateforme fonctionne dès le premier jour. Et quand un gros compte allait partir à cause d'un support trop lent, expliquer une seule règle l'a gardé : il est toujours client plus de 8 mois après.
+**7. Offrir une expérience remarquable.** La vente n'est pas la fin. Chaque nouveau client eGrow avait une réunion de mise en place, pour que la plateforme fonctionne dès le premier jour. Et quand un gros compte allait partir à cause d'un support trop lent, expliquer une seule règle l'a gardé : il est toujours client un an après.
 
 **8. Augmenter la valeur client.** Garder un client vaut plus que d'en trouver un nouveau. Je gère plus de 100 comptes, de l'onboarding au renouvellement.
 

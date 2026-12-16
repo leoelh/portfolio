@@ -33,7 +33,7 @@ I explained to the manager how priority worked and why his team's tickets were s
 
 No discount. No new feature.
 
-That account is still active, more than eight months later.
+That account is still active, a year later.
 
 ## Why this keeps happening
 

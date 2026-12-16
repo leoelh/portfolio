@@ -37,7 +37,7 @@ Most businesses only think about one or two squares, usually the ads. The value 
 
 ## After: turning customers into fans
 
-**7. Deliver a great experience.** The sale is not the end. Every new eGrow client had a setup meeting so the platform worked from day one. And when a large account was about to leave over slow support, explaining one rule kept it, still a client 8+ months later.
+**7. Deliver a great experience.** The sale is not the end. Every new eGrow client had a setup meeting so the platform worked from day one. And when a large account was about to leave over slow support, explaining one rule kept it, still a client a year later.
 
 **8. Increase lifetime value.** Keeping a customer is worth more than finding a new one. I manage more than 100 accounts from onboarding to renewal.
 
