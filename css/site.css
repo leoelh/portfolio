@@ -662,7 +662,8 @@ main.home {
   max-width: 40rem;
 }
 
-.hero__eyebrow {
+.hero__eyebrow,
+.eyebrow {
   display: flex;
   align-items: center;
   gap: var(--space-2);
@@ -672,7 +673,8 @@ main.home {
   letter-spacing: 0.04em;
 }
 
-.hero__eyebrow::before {
+.hero__eyebrow::before,
+.eyebrow::before {
   content: "";
   flex: none;
   width: 0.5rem;
@@ -1250,6 +1252,312 @@ main > .hero {
 
 @media (min-width: 56rem) {
   .contact-band { padding: var(--space-8); }
+}
+
+/* ---------- 10. Case study template ----------
+   Shared by every page under /work/<case>/: breadcrumb, header, facts
+   bar, numbered sections, steps, the who-goes-where diagram, the big
+   result, the call to action band and the next-case link. */
+main.cs {
+  padding-block: var(--space-5) 0;
+}
+
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font: 500 var(--fs-xs) / 1.6 var(--font-mono);
+}
+
+.crumbs li + li::before {
+  content: "/" / "";
+  margin-right: var(--space-2);
+  color: var(--faint);
+}
+
+.crumbs a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.crumbs [aria-current="page"] {
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .crumbs a:hover { color: var(--accent-text); }
+}
+
+.cs-head {
+  padding-block: var(--space-7) var(--space-6);
+}
+
+.cs-head h1 {
+  max-width: 48rem;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+}
+
+.cs-summary {
+  max-width: 46rem;
+  margin: 0;
+  color: var(--body);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin: 0 0 var(--space-6);
+}
+
+.facts__item {
+  padding-top: var(--space-3);
+  border-top: var(--border-width) solid var(--border);
+}
+
+.facts dt {
+  margin-bottom: var(--space-1);
+  color: var(--muted);
+  font: 500 var(--fs-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 500;
+  line-height: var(--lh-snug);
+}
+
+@media (min-width: 56rem) {
+  .facts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-6); }
+}
+
+.cs-section {
+  padding-block: var(--space-7);
+  border-top: var(--border-width) solid var(--border);
+}
+
+.cs-head h1,
+.cs-section h2,
+.contact-band h2 {
+  text-wrap: balance;
+}
+
+.cs-section h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-3);
+  margin-bottom: var(--space-5);
+  font-size: var(--fs-xl);
+}
+
+.cs-section__num {
+  color: var(--accent-text);
+  font: 500 var(--fs-sm) / 1 var(--font-mono);
+}
+
+.cs-section p {
+  font-size: var(--fs-lg);
+}
+
+.cs-section p:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 56rem) {
+  .cs-section {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .cs-section h2 {
+    display: block;
+    margin: 0;
+  }
+
+  .cs-section__num {
+    display: block;
+    margin-bottom: var(--space-2);
+  }
+}
+
+/* Numbered steps */
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+  max-width: var(--maxw-text);
+}
+
+.steps li {
+  counter-increment: step;
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+  align-items: baseline;
+  padding-block: var(--space-4);
+  border-top: var(--border-width) solid var(--border);
+  color: var(--text);
+  font-size: var(--fs-lg);
+  line-height: var(--lh-snug);
+}
+
+.steps li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.steps li::before {
+  content: counter(step, decimal-leading-zero);
+  color: var(--accent-text);
+  font: 500 var(--fs-sm) / 1 var(--font-mono);
+}
+
+/* Diagram: who goes where. Real text in every box; arrow and marks
+   are decoration. */
+.flow {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 36rem;
+  margin: var(--space-5) 0 var(--space-6);
+  padding: 0;
+  list-style: none;
+}
+
+.flow__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2.5rem minmax(0, 1fr) 1.75rem;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.flow__who,
+.flow__where {
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+}
+
+.flow__row--yes .flow__where {
+  border-color: var(--mark-border);
+  background: var(--surface-tint);
+}
+
+.flow__row--no .flow__where {
+  background: var(--surface-strong);
+}
+
+.flow__arrow {
+  position: relative;
+  height: 2px;
+  background: var(--muted);
+}
+
+.flow__arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--muted);
+  border-right: 2px solid var(--muted);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.flow__mark {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+}
+
+.flow__mark svg {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.flow__row--yes .flow__mark {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+.flow__row--no .flow__mark {
+  background: var(--surface-strong);
+  border: var(--border-width) solid var(--border);
+  color: var(--muted);
+}
+
+/* The result */
+.cs-result__figure {
+  display: block;
+  margin-bottom: var(--space-3);
+  color: var(--text);
+  font-size: clamp(3rem, 2rem + 4vw, 5rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+/* Call to action band and the next-case link */
+.cs-cta {
+  padding-block: var(--space-7) var(--space-5);
+}
+
+.contact-band--short h2 {
+  margin-bottom: var(--space-6);
+}
+
+.next-case {
+  padding-block: var(--space-5) var(--space-8);
+}
+
+.next-case a {
+  display: block;
+  padding-top: var(--space-5);
+  border-top: var(--border-width) solid var(--border);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.next-case__label {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--muted);
+  font: 500 var(--fs-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.next-case__title {
+  font-size: var(--fs-xl);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  letter-spacing: -0.01em;
+}
+
+.next-case__title::after {
+  content: " \2192" / "";
+  color: var(--accent-text);
+}
+
+@media (hover: hover) {
+  .next-case a:hover .next-case__title { color: var(--accent-text); }
 }
 
 /* ---------- 9. Motion: one fade-in, nothing else ---------- */
