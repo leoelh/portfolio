@@ -16,8 +16,6 @@ A large account was about to leave us.
 
 The manager was angry about slow support, and he was not exaggerating. He had the tickets to prove it: requests that sat for too long, answers that came late, a team that felt ignored. On paper it looked like a classic support failure, and the obvious fixes were the expensive ones: a discount, a dedicated agent, a promise to do better.
 
-I asked to see the tickets first.
-
 ## What was actually going on
 
 The account had priority support. That part was true. But priority was attached to one person: the account admin, the manager himself.

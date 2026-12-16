@@ -16,8 +16,6 @@ Un gros compte était sur le point de nous quitter.
 
 Le responsable était en colère contre la lenteur du support, et il n'exagérait pas. Il avait les tickets pour le prouver : des demandes restées trop longtemps sans réponse, des retours tardifs, une équipe qui se sentait ignorée. Sur le papier, c'était un échec classique du support, et les solutions évidentes étaient les plus coûteuses : une remise, un agent dédié, une promesse de faire mieux.
 
-J'ai d'abord demandé à voir les tickets.
-
 ## Ce qui se passait vraiment
 
 Le compte bénéficiait d'un support prioritaire. Ça, c'était vrai. Mais la priorité était rattachée à une seule personne : l'administrateur du compte, le responsable lui-même.
