@@ -50,7 +50,7 @@
   <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter+Tight:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
 </head>
@@ -77,21 +77,58 @@
   </header>
 
   <main id="main" class="home">
-    <section class="hero wrap">
-      <div class="hero__text">
-        <p class="hero__eyebrow">Marketing, ventes, customer success et automatisation</p>
-        <h1>J'attire les clients, je conclus les ventes, je les fidélise, et je construis les systèmes qui le refont en continu.</h1>
-        <p class="hero__sub">Je gère les publicités, je conclus les ventes et je fidélise les comptes dans une entreprise SaaS B2B au Maroc, et je développe ma propre marque à côté.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="https://cal.com/mohamed-elhayyany-my4ujj/15min">Réserver un appel de 15&nbsp;min</a>
-          <a class="btn" href="/fr/work/">Voir mes projets</a>
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="hero__eyebrow">Marketing, ventes, customer success et automatisation</p>
+          <h1>J'attire les clients, je conclus les ventes, je les fidélise, et je construis les systèmes qui le refont en continu.</h1>
+          <p class="hero__sub">Je gère les publicités, je conclus les ventes et je fidélise les comptes dans une entreprise SaaS B2B au Maroc, et je développe ma propre marque à côté.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://cal.com/mohamed-elhayyany-my4ujj/15min">Réserver un appel de 15&nbsp;min</a>
+            <a class="btn" href="/fr/work/">Voir mes projets</a>
+          </div>
         </div>
-      </div>
-      <div class="hero__media">
-        <picture>
-          <source srcset="/assets/images/portrait-cutout-900.webp" type="image/webp">
-          <img src="/assets/images/portrait-cutout-900.png" width="900" height="1125" alt="Portrait de Mohamed Elhayyany" fetchpriority="high">
-        </picture>
+        <div class="board">
+          <svg class="board__lines" viewBox="0 0 820 660" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="board-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="820" height="660">
+                <path class="board__draw" d="M 330 200 C 285 145, 245 195, 175 135" pathLength="1"/>
+                <path class="board__draw" d="M 500 190 C 555 115, 600 175, 680 105" pathLength="1"/>
+                <path class="board__draw" d="M 320 410 C 270 475, 225 425, 150 505" pathLength="1"/>
+                <path class="board__draw" d="M 520 315 C 570 280, 615 345, 695 295" pathLength="1"/>
+              </mask>
+            </defs>
+            <g mask="url(#board-mask)">
+              <path class="board__line" d="M 330 200 C 285 145, 245 195, 175 135"/>
+              <path class="board__line" d="M 500 190 C 555 115, 600 175, 680 105"/>
+              <path class="board__line" d="M 320 410 C 270 475, 225 425, 150 505"/>
+              <path class="board__line" d="M 520 315 C 570 280, 615 345, 695 295"/>
+            </g>
+          </svg>
+          <figure class="polaroid polaroid--main">
+            <span class="tape tape--coral" aria-hidden="true"></span>
+            <div class="polaroid__photo polaroid__photo--brand">
+              <picture>
+                <source srcset="/assets/images/portrait-cutout-900.webp" type="image/webp">
+                <img src="/assets/images/portrait-cutout-900.png" width="900" height="1125" alt="Portrait de Mohamed Elhayyany" fetchpriority="high">
+              </picture>
+            </div>
+            <figcaption class="polaroid__caption">Mohamed</figcaption>
+          </figure>
+          <figure class="polaroid polaroid--desk">
+            <span class="tape tape--grey" aria-hidden="true"></span>
+            <div class="polaroid__photo">
+              <img src="/assets/about-desk.jpg" width="840" height="1050" alt="Mohamed Elhayyany au travail sur son ordinateur" loading="lazy">
+            </div>
+            <figcaption class="polaroid__caption">Focus mode.</figcaption>
+          </figure>
+          <ul class="notes">
+            <li class="note note--1"><span class="note__label">01 MARKETING</span> <span class="note__num">$50k+</span> <span class="note__line">de budget publicitaire géré</span></li>
+            <li class="note note--2"><span class="note__label">02 VENTES</span> <span class="note__num">150+</span> <span class="note__line">ventes en moins de 3 mois</span></li>
+            <li class="note note--3"><span class="note__label">03 CUSTOMER SUCCESS</span> <span class="note__num">100+</span> <span class="note__line">comptes, dont un sauvé depuis plus de 8 mois</span></li>
+            <li class="note note--4"><span class="note__label">04 AUTOMATISATION</span> <span class="note__num">2&nbsp;% à 5&nbsp;%</span> <span class="note__line">avec un parcours en 27 étapes</span></li>
+          </ul>
+        </div>
       </div>
     </section>
     <section class="section wrap reveal">
@@ -280,8 +317,16 @@
         <h2 id="blog-h">Du blog</h2>
       </div>
       <ul class="grid grid--2">
-        <li class="card card--link"><h3><a class="card__stretch" href="/fr/blog/le-churn-est-un-probleme-de-communication/">Le churn est presque toujours un problème de communication</a></h3></li>
-        <li class="card card--link"><h3><a class="card__stretch" href="/fr/blog/tunnel-meta-lead-ads-whatsapp/">Comment j'ai construit un tunnel de prise de rendez-vous avec Meta Lead Ads et WhatsApp</a></h3></li>
+        <li class="card card--link">
+          <p class="card__label">Customer success</p>
+          <h3><a class="card__stretch" href="/fr/blog/le-churn-est-un-probleme-de-communication/">Le churn est presque toujours un problème de communication</a></h3>
+          <p>Un gros compte allait partir à cause d'un support trop lent. La vraie cause&nbsp;: une règle que personne n'avait expliquée.</p>
+        </li>
+        <li class="card card--link">
+          <p class="card__label">Automatisation</p>
+          <h3><a class="card__stretch" href="/fr/blog/tunnel-meta-lead-ads-whatsapp/">Comment j'ai construit un tunnel de prise de rendez-vous avec Meta Lead Ads et WhatsApp</a></h3>
+          <p>Le parcours en 27 étapes qui a fait passer une agence d'études à l'étranger de 2&nbsp;% à 5&nbsp;%, tout en maîtrisant les coûts.</p>
+        </li>
       </ul>
     </section>
     <section class="section wrap reveal" aria-labelledby="contact-h">

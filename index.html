@@ -50,7 +50,7 @@
   <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&amp;family=Inter+Tight:wght@400;500;600;700;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
   <script src="/js/site.js" defer></script>
 </head>
@@ -77,21 +77,58 @@
   </header>
 
   <main id="main" class="home">
-    <section class="hero wrap">
-      <div class="hero__text">
-        <p class="hero__eyebrow">Marketing, Sales, Customer Success &amp; Automation</p>
-        <h1>I bring customers in, close them, keep them, and build the systems that do it on repeat.</h1>
-        <p class="hero__sub">I run the ads, close the deals and keep the accounts at a B2B SaaS company in Morocco, and I build my own brand on the side.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="https://cal.com/mohamed-elhayyany-my4ujj/15min">Book a 15 min call</a>
-          <a class="btn" href="/work/">See my work</a>
+    <section class="hero">
+      <div class="hero__inner">
+        <div class="hero__text">
+          <p class="hero__eyebrow">Marketing, Sales, Customer Success &amp; Automation</p>
+          <h1>I bring customers in, close them, keep them, and build the systems that do it on repeat.</h1>
+          <p class="hero__sub">I run the ads, close the deals and keep the accounts at a B2B SaaS company in Morocco, and I build my own brand on the side.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://cal.com/mohamed-elhayyany-my4ujj/15min">Book a 15 min call</a>
+            <a class="btn" href="/work/">See my work</a>
+          </div>
         </div>
-      </div>
-      <div class="hero__media">
-        <picture>
-          <source srcset="/assets/images/portrait-cutout-900.webp" type="image/webp">
-          <img src="/assets/images/portrait-cutout-900.png" width="900" height="1125" alt="Portrait of Mohamed Elhayyany" fetchpriority="high">
-        </picture>
+        <div class="board">
+          <svg class="board__lines" viewBox="0 0 820 660" aria-hidden="true" focusable="false">
+            <defs>
+              <mask id="board-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="820" height="660">
+                <path class="board__draw" d="M 330 200 C 285 145, 245 195, 175 135" pathLength="1"/>
+                <path class="board__draw" d="M 500 190 C 555 115, 600 175, 680 105" pathLength="1"/>
+                <path class="board__draw" d="M 320 410 C 270 475, 225 425, 150 505" pathLength="1"/>
+                <path class="board__draw" d="M 520 315 C 570 280, 615 345, 695 295" pathLength="1"/>
+              </mask>
+            </defs>
+            <g mask="url(#board-mask)">
+              <path class="board__line" d="M 330 200 C 285 145, 245 195, 175 135"/>
+              <path class="board__line" d="M 500 190 C 555 115, 600 175, 680 105"/>
+              <path class="board__line" d="M 320 410 C 270 475, 225 425, 150 505"/>
+              <path class="board__line" d="M 520 315 C 570 280, 615 345, 695 295"/>
+            </g>
+          </svg>
+          <figure class="polaroid polaroid--main">
+            <span class="tape tape--coral" aria-hidden="true"></span>
+            <div class="polaroid__photo polaroid__photo--brand">
+              <picture>
+                <source srcset="/assets/images/portrait-cutout-900.webp" type="image/webp">
+                <img src="/assets/images/portrait-cutout-900.png" width="900" height="1125" alt="Portrait of Mohamed Elhayyany" fetchpriority="high">
+              </picture>
+            </div>
+            <figcaption class="polaroid__caption">Mohamed</figcaption>
+          </figure>
+          <figure class="polaroid polaroid--desk">
+            <span class="tape tape--grey" aria-hidden="true"></span>
+            <div class="polaroid__photo">
+              <img src="/assets/about-desk.jpg" width="840" height="1050" alt="Mohamed Elhayyany working at his laptop" loading="lazy">
+            </div>
+            <figcaption class="polaroid__caption">Focus mode.</figcaption>
+          </figure>
+          <ul class="notes">
+            <li class="note note--1"><span class="note__label">01 MARKETING</span> <span class="note__num">$50k+</span> <span class="note__line">ad spend managed</span></li>
+            <li class="note note--2"><span class="note__label">02 SALES</span> <span class="note__num">150+</span> <span class="note__line">sales in under 3 months</span></li>
+            <li class="note note--3"><span class="note__label">03 CUSTOMER SUCCESS</span> <span class="note__num">100+</span> <span class="note__line">accounts, one saved for 8+ months</span></li>
+            <li class="note note--4"><span class="note__label">04 AUTOMATION</span> <span class="note__num">2% to 5%</span> <span class="note__line">with a 27-step flow</span></li>
+          </ul>
+        </div>
       </div>
     </section>
     <section class="section wrap reveal">
@@ -280,8 +317,16 @@
         <h2 id="blog-h">From the blog</h2>
       </div>
       <ul class="grid grid--2">
-        <li class="card card--link"><h3><a class="card__stretch" href="/blog/churn-is-a-communication-problem/">Most churn is a communication problem</a></h3></li>
-        <li class="card card--link"><h3><a class="card__stretch" href="/blog/whatsapp-lead-to-meeting-funnel/">How I built a lead-to-meeting funnel with Meta Lead Ads and WhatsApp</a></h3></li>
+        <li class="card card--link">
+          <p class="card__label">Customer success</p>
+          <h3><a class="card__stretch" href="/blog/churn-is-a-communication-problem/">Most churn is a communication problem</a></h3>
+          <p>A large account was about to leave over slow support. The real cause was one rule nobody had explained.</p>
+        </li>
+        <li class="card card--link">
+          <p class="card__label">Automation</p>
+          <h3><a class="card__stretch" href="/blog/whatsapp-lead-to-meeting-funnel/">How I built a lead-to-meeting funnel with Meta Lead Ads and WhatsApp</a></h3>
+          <p>The 27-step flow that took a study abroad agency from 2% to 5%, and how it keeps costs down.</p>
+        </li>
       </ul>
     </section>
     <section class="section wrap reveal" aria-labelledby="contact-h">

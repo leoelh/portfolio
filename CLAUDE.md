@@ -32,7 +32,10 @@ When compacting, keep only: current task, decisions made, files changed, and ope
 
 ## Tech rules, do not deviate
 - Plain HTML, CSS, and vanilla JavaScript only. No frameworks, no npm, no build.
-- No CDN links except Google Fonts (Inter Tight and JetBrains Mono).
+- No CDN links except Google Fonts. Inter Tight and JetBrains Mono on every
+  page. **Caveat (600, 700) is used ONLY for the handwritten captions and
+  sticky-note lines in the home hero**, and only the two home pages load
+  it, together with Inter Tight 900 for the note numbers.
 - One shared stylesheet, `css/site.css`, and one small script, `js/site.js`.
   `site.js` does two things only: the theme toggle and the mobile menu.
   Do not grow it into anything else without asking.
@@ -45,6 +48,10 @@ When compacting, keep only: current task, decisions made, files changed, and ope
   fade-in and simple hover states. No hero morph, no cursor trail, no
   drag, no intro animation. Under reduced motion every animation and
   transition is switched off.
+- **One exception: the home hero entrance.** On page load the polaroids
+  and sticky notes pop in one after another and the dotted lines draw,
+  under 2 seconds in total. It plays once, never loops, and is fully off
+  under `prefers-reduced-motion`. Everywhere else, motion stays as above.
 - Dark mode: `data-theme` on `<html>`, saved in `localStorage` under the
   key `theme`. With no saved choice it follows the visitor's system
   setting. A small inline script in each `<head>` applies it before the
@@ -220,7 +227,17 @@ palette. `--accent-on` is text sitting ON a coral fill.
 
 **THEME tokens flip, FIXED tokens do not.** `--brand` and `--on-brand`
 are a colour on something whose own colour never changes, so they are
-declared once. Contrast is measured, not assumed: 4.5:1 for text, 3:1
+declared once.
+
+**The hero board.** `--grid-line` (the grid paper) is a THEME token:
+`#E4E1D8` in light, `rgba(255, 255, 255, 0.05)` in dark. Everything ON
+the board is FIXED and keeps its colour in dark mode: `--polaroid`,
+`--polaroid-ink`, `--note-ink` (#17191C), `--note-coral`,
+`--note-yellow`, `--note-white`, `--note-blue`, `--tape-coral`,
+`--tape-grey`. The dotted lines use `--text`.
+
+**The contact band** uses `--ink-bg`: charcoal (`--text`) in light, and
+`--surface-tint` (deep coral brown) in dark, with light text on both. Contrast is measured, not assumed: 4.5:1 for text, 3:1
 for text above 24px and for UI graphics.
 
 ## Live traps
@@ -237,6 +254,10 @@ for text above 24px and for UI graphics.
 - **The header and footer exist in every page.** Changing one file only
   leaves the site inconsistent and nothing warns you.
 - **EN and FR twins move together**, including the hreflang links on both.
+- **The hero board is a fixed 820 x 660 canvas.** Every piece is placed in
+  percentages and sized in `cqw`, and the SVG curves use the same
+  `viewBox`. Moving a note means moving the end of its curve too, in both
+  home pages.
 - **Do not ship `_baseline-*` images.** `_baseline-step33` holds the
   only high-resolution portrait and `_baseline-step18` the only
   uncropped collages, which is why they are tracked.
