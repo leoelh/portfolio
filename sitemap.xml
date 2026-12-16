@@ -44,6 +44,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/"/>
   </url>
   <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/checklist-onboarding-client-saas/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/saas-customer-onboarding-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/checklist-onboarding-client-saas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/saas-customer-onboarding-checklist/"/>
+  </url>
+  <url>
     <loc>https://mohamedelhayyany.com/blog/churn-is-a-communication-problem/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/churn-is-a-communication-problem/"/>
@@ -65,6 +72,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/close-150-saas-sales/"/>
   </url>
   <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/confirmation-commande-whatsapp/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/whatsapp-order-confirmation-automation/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/confirmation-commande-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/whatsapp-order-confirmation-automation/"/>
+  </url>
+  <url>
     <loc>https://mohamedelhayyany.com/fr/blog/diriger-une-equipe-de-12/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/leading-a-team-of-12/"/>
@@ -72,11 +86,25 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/leading-a-team-of-12/"/>
   </url>
   <url>
+    <loc>https://mohamedelhayyany.com/blog/early-warning-signs-of-churn/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/early-warning-signs-of-churn/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/signaux-alerte-churn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/early-warning-signs-of-churn/"/>
+  </url>
+  <url>
     <loc>https://mohamedelhayyany.com/fr/blog/faire-grandir-une-marque-sans-financement/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/grow-a-brand-without-funding/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/faire-grandir-une-marque-sans-financement/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/grow-a-brand-without-funding/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/follow-up-meta-lead-ads-fast/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/follow-up-meta-lead-ads-fast/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/relance-leads-meta-ads/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/follow-up-meta-lead-ads-fast/"/>
   </url>
   <url>
     <loc>https://mohamedelhayyany.com/fr/blog/gerer-tout-le-parcours-client/</loc>
@@ -128,6 +156,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/one-page-marketing-plan/"/>
   </url>
   <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/relance-leads-meta-ads/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/follow-up-meta-lead-ads-fast/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/relance-leads-meta-ads/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/follow-up-meta-lead-ads-fast/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/role-technical-customer-success-manager/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/what-does-a-technical-customer-success-manager-do/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/role-technical-customer-success-manager/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/what-does-a-technical-customer-success-manager-do/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/saas-customer-onboarding-checklist/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/saas-customer-onboarding-checklist/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/checklist-onboarding-client-saas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/saas-customer-onboarding-checklist/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/signaux-alerte-churn/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/early-warning-signs-of-churn/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/signaux-alerte-churn/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/early-warning-signs-of-churn/"/>
+  </url>
+  <url>
     <loc>https://mohamedelhayyany.com/fr/blog/tunnel-meta-lead-ads-whatsapp/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/"/>
@@ -135,11 +191,25 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/"/>
   </url>
   <url>
+    <loc>https://mohamedelhayyany.com/blog/what-does-a-technical-customer-success-manager-do/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/what-does-a-technical-customer-success-manager-do/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/role-technical-customer-success-manager/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/what-does-a-technical-customer-success-manager-do/"/>
+  </url>
+  <url>
     <loc>https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/tunnel-meta-lead-ads-whatsapp/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/whatsapp-order-confirmation-automation/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/whatsapp-order-confirmation-automation/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/confirmation-commande-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/whatsapp-order-confirmation-automation/"/>
   </url>
   <url>
     <loc>https://mohamedelhayyany.com/contact/</loc>
