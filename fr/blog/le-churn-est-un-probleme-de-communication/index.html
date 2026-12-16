@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Le churn est presque toujours un problème de communication | Mohamed Elhayyany</title>
+  <meta name="description" content="Un gros compte SaaS allait partir à cause d'un support trop lent. La vraie cause : une règle que personne n'avait expliquée. Ce que j'en ai appris sur le churn.">
+  <link rel="canonical" href="https://mohamedelhayyany.com/fr/blog/le-churn-est-un-probleme-de-communication/">
+  <link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/churn-is-a-communication-problem/">
+  <link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/le-churn-est-un-probleme-de-communication/">
+  <link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/churn-is-a-communication-problem/">
+
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-14">
+  <meta property="article:tag" content="customer success">
+  <meta property="article:tag" content="churn">
+  <meta property="article:tag" content="fidélisation">
+  <meta property="article:tag" content="SaaS">
+  <meta property="og:site_name" content="Mohamed Elhayyany">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Le churn est presque toujours un problème de communication | Mohamed Elhayyany">
+  <meta property="og:description" content="Un gros compte SaaS allait partir à cause d'un support trop lent. La vraie cause : une règle que personne n'avait expliquée. Ce que j'en ai appris sur le churn.">
+  <meta property="og:url" content="https://mohamedelhayyany.com/fr/blog/le-churn-est-un-probleme-de-communication/">
+  <meta property="og:image" content="https://mohamedelhayyany.com/assets/og/fr-blog-le-churn-est-un-probleme-de-communication.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Une carte claire intitulée Le churn est presque toujours un problème de communication, avec un portrait rond de Mohamed Elhayyany, son nom et l'adresse mohamedelhayyany.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Le churn est presque toujours un problème de communication | Mohamed Elhayyany">
+  <meta name="twitter:description" content="Un gros compte SaaS allait partir à cause d'un support trop lent. La vraie cause : une règle que personne n'avait expliquée. Ce que j'en ai appris sur le churn.">
+  <meta name="twitter:image" content="https://mohamedelhayyany.com/assets/og/fr-blog-le-churn-est-un-probleme-de-communication.jpg">
+  <meta name="twitter:image:alt" content="Une carte claire intitulée Le churn est presque toujours un problème de communication, avec un portrait rond de Mohamed Elhayyany, son nom et l'adresse mohamedelhayyany.com">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "headline": "Le churn est presque toujours un problème de communication",
+        "description": "Un gros compte SaaS allait partir à cause d'un support trop lent. La vraie cause : une règle que personne n'avait expliquée. Ce que j'en ai appris sur le churn.",
+        "inLanguage": "fr",
+        "datePublished": "2026-12-14",
+        "author": {
+          "@type": "Person",
+          "name": "Mohamed Elhayyany",
+          "url": "https://mohamedelhayyany.com/"
+        },
+        "image": "https://mohamedelhayyany.com/assets/og/fr-blog-le-churn-est-un-probleme-de-communication.jpg",
+        "mainEntityOfPage": "https://mohamedelhayyany.com/fr/blog/le-churn-est-un-probleme-de-communication/",
+        "keywords": [
+          "customer success",
+          "churn",
+          "fidélisation",
+          "SaaS"
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Accueil",
+            "item": "https://mohamedelhayyany.com/fr/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Blog",
+            "item": "https://mohamedelhayyany.com/fr/blog/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Le churn est presque toujours un problème de communication",
+            "item": "https://mohamedelhayyany.com/fr/blog/le-churn-est-un-probleme-de-communication/"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/jpeg" href="/assets/images/portrait-avatar.jpg">
+  <script>(function(){var d=document.documentElement,t=null;d.className+=' js';try{t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.setAttribute('data-theme',t)})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="site-header__inner wrap">
+      <a class="site-brand" href="/fr/" aria-label="Mohamed Elhayyany, accueil">Mohamed Elhayyany</a>
+      <nav id="site-nav" class="site-nav" aria-label="Principale">
+        <ul>
+          <li><a href="/fr/work/">Projets</a></li>
+          <li><a href="/fr/about/">À propos</a></li>
+          <li><a href="/fr/blog/">Blog</a></li>
+          <li><a href="/fr/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <div class="site-tools">
+        <a class="lang-switch" href="/blog/churn-is-a-communication-problem/" hreflang="en" lang="en" aria-label="English version">EN</a>
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Thème sombre"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Fil d'Ariane">
+        <ol>
+          <li><a href="/fr/">Accueil</a></li>
+          <li><a href="/fr/blog/">Blog</a></li>
+        </ol>
+      </nav>
+      <article>
+        <header class="post-head">
+          <p class="eyebrow"><time datetime="2026-12-14">14 décembre 2026</time></p>
+          <h1>Le churn est presque toujours un problème de communication</h1>
+        </header>
+        <div class="prose">
+          <p>Un gros compte était sur le point de nous quitter.</p>
+          <p>Le responsable était en colère contre la lenteur du support, et il n'exagérait pas. Il avait les tickets pour le prouver&nbsp;: des demandes restées trop longtemps sans réponse, des retours tardifs, une équipe qui se sentait ignorée. Sur le papier, c'était un échec classique du support, et les solutions évidentes étaient les plus coûteuses&nbsp;: une remise, un agent dédié, une promesse de faire mieux.</p>
+          <h2>Ce qui se passait vraiment</h2>
+          <p>Le compte bénéficiait d'un support prioritaire. Ça, c'était vrai. Mais la priorité était rattachée à une seule personne&nbsp;: l'administrateur du compte, le responsable lui-même.</p>
+          <p>Ses agents, ceux qui utilisaient la plateforme tous les jours, ouvraient leurs propres tickets. Séparément. En dehors de cette priorité. Leurs demandes arrivaient donc dans la file normale et attendaient comme toutes les autres.</p>
+          <p>C'est là que tout se joue. <strong>Personne n'avait commis d'erreur.</strong> Notre équipe support appliquait le processus à la lettre&nbsp;: priorité pour l'administrateur, file standard pour les autres. Ses agents appliquaient le processus qu'ils connaissaient&nbsp;: quand quelque chose ne marche pas, on ouvre un ticket. Chacun faisait correctement son travail.</p>
+          <p>Le problème, c'est que personne n'avait jamais expliqué la règle.</p>
+          <h2>La solution a tenu en une conversation</h2>
+          <p>J'ai expliqué au responsable comment fonctionnait la priorité et pourquoi les tickets de son équipe étaient lents. Ensuite, j'ai récupéré les contacts de ses agents et fait ajouter toute l'équipe à la liste prioritaire.</p>
+          <p>Pas de remise. Pas de nouvelle fonctionnalité.</p>
+          <p>Ce compte est toujours actif, un an après.</p>
+          <h2>Pourquoi ça arrive si souvent</h2>
+          <p>Une fois qu'on a vu ce schéma, on le voit partout. La plupart des problèmes qui ressemblent à des problèmes de produit sont des problèmes de communication&nbsp;:</p>
+          <ul>
+            <li><strong>Un client qui part</strong> n'a généralement pas compris ce qu'il avait acheté.</li>
+            <li><strong>Une vente qui bloque</strong> n'a généralement pas entendu la valeur.</li>
+            <li><strong>Une équipe qui rate son objectif</strong> ne connaissait généralement pas l'objectif.</li>
+          </ul>
+          <p>Les entreprises de logiciels sont pleines de règles parfaitement logiques en interne et invisibles pour les clients&nbsp;: qui est prioritaire, ce qu'inclut chaque offre, comment un ticket est orienté, ce que veut dire «&nbsp;onboarding terminé&nbsp;». Chacune de ces règles est une occasion pour un client de se sentir mal traité, alors même que tout le monde respecte le processus.</p>
+          <h2>Ce que je fais différemment aujourd'hui</h2>
+          <p><strong>Le churn se décide dans les deux premières semaines, pas au moment du renouvellement.</strong> Quand un client est assez en colère pour partir, il est souvent perdu depuis longtemps. Alors j'explique les choses dès le début.</p>
+          <p>Quelques habitudes nées de cette histoire&nbsp;:</p>
+          <ol>
+            <li><strong>Expliquer les règles qui vont les concerner, avant qu'ils ne s'y heurtent.</strong> Priorité du support, délais de réponse, qui doit contacter qui de leur côté. Si une règle peut leur donner l'impression d'être ignorés, il faut la dire pendant l'onboarding.</li>
+            <li><strong>Connaître toute leur équipe, pas seulement l'administrateur.</strong> La personne qui signe est rarement celle qui utilise le produit tous les jours. Demandez qui va réellement remonter les problèmes et assurez-vous que ces personnes sont couvertes.</li>
+            <li><strong>Lire les réclamations comme des symptômes.</strong> Un message en colère sur la lenteur du support décrit un ressenti, pas un diagnostic. Regardez les tickets avant de proposer quoi que ce soit.</li>
+            <li><strong>Prendre des nouvelles avant qu'il y ait une raison de se plaindre.</strong> Un court message pendant les premières semaines («&nbsp;est-ce que quelque chose est plus lent ou plus compliqué que prévu&nbsp;?&nbsp;») fait remonter les problèmes tant qu'ils sont encore petits.</li>
+            <li><strong>Corriger la cause, puis dire ce qui a été corrigé.</strong> Le sauvetage ne s'est pas limité à ajouter les agents à la liste. Il fallait expliquer pourquoi le problème était arrivé, pour que le responsable sache qu'il ne se reproduirait pas.</li>
+          </ol>
+          <h2>À retenir</h2>
+          <p>Quand un compte est sur le point de partir, le réflexe est de proposer quelque chose&nbsp;: une remise, un appel avec un responsable, une promesse sur la feuille de route. Parfois, c'est la bonne réponse. Mais bien plus souvent qu'on ne le croit, le client n'a pas besoin de plus. Il a besoin qu'on lui explique une chose clairement.</p>
+          <p>Avant de négocier, enquêtez. Le sauvetage le moins cher tient souvent en une phrase que personne n'avait dite.</p>
+          <hr>
+          <p><em>Je travaille sur tout le parcours client&nbsp;: je lance les publicités qui attirent les prospects, je conclus les ventes et je fidélise les comptes ensuite. Si votre équipe perd des clients qu'elle devrait garder, <a href="/fr/contact/">parlons-en</a>.</em></p>
+        </div>
+      </article>
+    </div>
+    <nav class="next-case wrap" aria-label="Voir aussi">
+      <a href="/fr/work/account-save/"><span class="next-case__label">Voir aussi</span> <span class="next-case__title">Sauver un compte sur le point de partir</span></a>
+    </nav>
+  </main>
+  <footer class="site-footer">
+    <div class="site-footer__inner wrap">
+      <p class="site-footer__name">&copy; 2026 Mohamed Elhayyany</p>
+      <nav aria-label="Pied de page">
+        <ul class="site-footer__links">
+          <li><a href="/fr/work/">Projets</a></li>
+          <li><a href="/fr/about/">À propos</a></li>
+          <li><a href="/fr/blog/">Blog</a></li>
+          <li><a href="/fr/contact/">Contact</a></li>
+          <li><a href="https://www.linkedin.com/in/mohamed-elhayyany" target="_blank" rel="me noopener noreferrer">LinkedIn<span class="sr-only">, s'ouvre dans un nouvel onglet</span></a></li>
+          <li><a href="mailto:mohamedelhayyany@gmail.com">E-mail</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,10 +1,11 @@
-# Portfolio Website. Project Brief (v2, full rebuild)
+# Portfolio Website. Project Brief (v3, multi-page redesign)
 
 ## What this is
-A personal portfolio for Mohamed Elhayyany, targeting Technical Customer Success
-Manager and Sales roles. Single page, static, English only. This is a REBUILD.
-The previous version was too close to a resume. This one goes deeper: real case
-studies with context and outcomes, not bullet lists.
+A personal site for Mohamed Elhayyany, targeting Technical Customer Success
+Manager and Sales roles. Calm, multi-page, static, bilingual (English and
+French), built for search, with a blog. Case studies with real context and
+outcomes, not bullet lists. Work happens on the `redesign` branch; `main` and
+the live site stay untouched until the owner says merge.
 
 # Token-saving rules
 
@@ -31,37 +32,96 @@ When compacting, keep only: current task, decisions made, files changed, and ope
 
 ## Tech rules, do not deviate
 - Plain HTML, CSS, and vanilla JavaScript only. No frameworks, no npm, no build.
-- No CDN links except Google Fonts.
-- Three files at root: `index.html`, `style.css`, `script.js`.
-- Must work by double-clicking `index.html`.
+- No CDN links except Google Fonts. Inter Tight and JetBrains Mono on every
+  page. **Caveat (600, 700) is used ONLY for the handwritten captions and
+  sticky-note lines in the home hero, and for the two photo captions on
+  the About page.** Only the home and about pages (EN and FR) load it.
+  The home pages load Caveat 600 and 700, together with Inter Tight 900
+  for the note numbers; the about pages load Caveat 700 only.
+- One shared stylesheet, `css/site.css`, and one small script, `js/site.js`.
+  `site.js` does two things only: the theme toggle and the mobile menu.
+  Do not grow it into anything else without asking.
+- Links are root-relative clean URLs (`/about/`, `/fr/about/`). The site is
+  previewed through a local server, not by double-clicking a file.
 - Mobile first, correct at 375px.
 - All colours and spacing as CSS custom properties.
 - Semantic HTML, meaningful `alt` text, skip-to-content link.
-- Respect `prefers-reduced-motion` everywhere.
+- **`prefers-reduced-motion` is respected.** Motion is minimal: one
+  fade-in and simple hover states. No hero morph, no cursor trail, no
+  drag, no intro animation. Under reduced motion every animation and
+  transition is switched off.
+- **One exception: the home hero entrance.** On page load the polaroids
+  and sticky notes pop in one after another and the dotted lines draw,
+  under 2 seconds in total. It plays once, never loops, and is fully off
+  under `prefers-reduced-motion`. Everywhere else, motion stays as above.
+- Dark mode: `data-theme` on `<html>`, saved in `localStorage` under the
+  key `theme`. With no saved choice it follows the visitor's system
+  setting. A small inline script in each `<head>` applies it before the
+  page draws, so it never flashes the wrong colours.
 - **Never use em dashes or en dashes in site text.** No `—` and no `–`
   anywhere a visitor can read them: body copy, headings, labels, `alt`
   text, `aria-label`, `<title>` and the social meta tags. Use a comma, a
   full stop, a colon or "and". Section labels are `01 / Work`. Date
   ranges are `2021 - 2022` with a plain hyphen and spaces around it.
 
+## Site structure
+```
+/index.html                     home
+/about/  /work/  /blog/  /contact/
+/work/account-save/  /work/welblane-funnel/  /work/postry/  /work/egrow-growth/
+/fr/...                         the French twin of every page, same paths
+/404.html                       English, noindex, links home and to /fr/
+/css/site.css  /js/site.js
+/content/blog/                  markdown source of the blog posts (EN + FR)
+```
+- **EN and FR are twins.** `/x/` and `/fr/x/` always exist together. A
+  page is added, renamed or removed in both languages in the same edit,
+  and its hreflang links and language switch are updated in both.
+- **The header and footer are copied into every page** (there is no
+  build step to include them). A change to either is made in every
+  `.html` file of the site in the same edit, EN, FR and `404.html`.
+- `sitemap.xml` lists every EN and FR page (not `404.html`) with its
+  hreflang alternates, matching each page's `<head>`. `robots.txt` allows
+  everything except `/tools/`. A page added or removed is added to or
+  removed from the sitemap in the same edit. Neither file is ever deleted.
+- **Every page has its own share card** in `assets/og/<lang>-<page>.jpg`
+  (1200x630, under 300 KB), drawn by `tools/build-og-image.ps1 -Manifest`
+  (see `docs/BUILD.md`). `og:image`, `twitter:image`, both image alts and
+  any Article or BlogPosting `image` point at it. A new page needs a card.
+
+## Every page needs
+- `<meta charset="utf-8">` as the first line inside `<head>`.
+- A unique `<title>` and a unique meta description.
+- Exactly one `<h1>`.
+- A canonical link on `https://mohamedelhayyany.com/...` (the FR page's
+  canonical is its own `/fr/` URL).
+- hreflang links to the EN page, the FR page and `x-default` (which
+  points at the EN page).
+- `og:` and `twitter:` tags: title, description, url, image and image alt,
+  plus `og:locale` and `og:locale:alternate`.
+- A language switch in the header pointing at its twin.
+- `404.html` is the exception: `noindex`, no canonical, no hreflang.
+
 ## File encoding
 - All project files are UTF-8 with no BOM.
-- **`index.html`, `style.css` and `script.js` contain zero bytes above
-  0x7F.** That is the check after any bulk edit: a non-ASCII byte in one
-  of them means something wrote a literal character that an entity or a
-  `\u` / CSS escape should be carrying.
-- Never read or write them with PowerShell without `-Encoding utf8`.
-  PowerShell 5.1 defaults to the system codepage and silently corrupts
-  every non-ASCII character.
-- Prefer HTML entities and `\u` escapes over literal non-ASCII.
-- After a bulk edit, grep the three site files for `Â` and `â€`.
+- **The new site is written in plain UTF-8.** French and Arabic text goes
+  in as normal characters, not HTML entities, so the pages stay readable
+  and editable. This covers every `.html` file of the new site (root,
+  `/fr/`, `404.html`), `css/site.css` and `js/site.js`.
+- `<meta charset="utf-8">` stays first in every `<head>`.
+- Never write any project file with PowerShell, and never read one with
+  PowerShell without `-Encoding utf8`. PowerShell 5.1 defaults to the
+  system codepage and silently corrupts every non-ASCII character.
+- **The check after any bulk edit is the mojibake grep:** search the site
+  files for `Â` and `â€`. A hit means something read UTF-8 as the
+  wrong codepage and wrote it back.
 
 **This file and `docs/` keep their literal characters on purpose** and
 must never be swept: the middle dots in the copy specs, the `±` in the
 mobile rail note, the `→` in the pitch band entry, the em dash and en
 dash inside the rule that forbids them, and the U+FEFF in the CNAME
 section, which is there to show what a BOM does to the domain. The
-mojibake grep is for the three site files, not for these.
+mojibake grep is for the site files, not for these.
 
 ## The custom domain and CNAME. DO NOT BREAK THIS
 The site is served from **https://mohamedelhayyany.com** through GitHub
@@ -114,139 +174,113 @@ not quietly drop the section.
 
 ## The palette
 
-Light. Steel grey, midnight charcoal, coral as the single accent. Every
-colour on the page is behind a token: there is not one palette literal
-in `index.html` and only the particle pair in `script.js`.
+Kept from the one-page site. Steel grey, midnight charcoal, coral as the
+single accent. Every colour is a token in `css/site.css`; there is no
+palette literal in any `.html` file.
 
+Light (`:root`):
 ```
---bg:            #F7F7F5   /* warm off white, the page ground          */
---bg-glow:       #FFF1ED   /* the hero's one soft coral radial         */
---surface:       #FFFFFF   /* cards and panels                         */
---surface-strong:#F0F2F3   /* the steel secondary panel                */
---surface-tint:  #FFE4DD   /* pale coral: THE marker, --text on it     */
---surface-steel: #E7EAED   /* steel tint                               */
---border:        #E6E3DE   /* hairline borders                         */
---text:          #17191C   /* midnight charcoal, 16.42:1 on --bg       */
---body:          #3A4047   /* DERIVED, see below. 9.77:1               */
---muted:         #5A6169   /* labels and captions, 5.85:1              */
---faint:         #6C7278   /* MEASURED, not the brief's. 4.54:1        */
---accent:        #FF4B32   /* coral: fills, dots, bars, 3.11:1         */
---accent-text:   #C72F1C   /* MEASURED, not the brief's. 5.08:1        */
---accent-hover:  #EE4531   /* MEASURED, not the brief's                */
---accent-on:     #17191C   /* ON a coral fill, 5.29:1                  */
+--bg:            #F7F7F5   warm off white, the page ground
+--bg-glow:       #FFF1ED
+--surface:       #FFFFFF   cards and panels
+--surface-strong:#F0F2F3
+--surface-tint:  #FFE4DD   pale coral marker, --text on it
+--surface-steel: #E7EAED
+--border:        #E6E3DE
+--text:          #17191C   16.42:1 on --bg
+--body:          #3A4047   9.77:1
+--muted:         #5A6169   5.85:1
+--faint:         #6C7278   4.54:1
+--accent:        #FF4B32   fills, dots, bars, icons, focus rings. 3.11:1
+--accent-text:   #C72F1C   5.08:1
+--accent-hover:  #EE4531
+--accent-on:     #17191C   on a coral fill, 5.29:1
 --accent-glow:   rgba(255, 75, 50, 0.22)
---brand:         #FF4B32   /* FIXED both themes: chips, pills, badges  */
---on-brand:      #17191C   /* FIXED both themes, 5.29:1                */
---ink-block:     #17191C   /* declared, read by nothing yet            */
---bg-blur:       rgba(247, 247, 245, 0.82)  /* --bg with alpha        */
---wordmark:      #EDEDEA   /* read by one dead rule on .hero__word     */
---cursor-ink:    #FFFFFF   /* FIXED and not a palette colour, see below */
+--brand:         #FF4B32   FIXED both themes
+--on-brand:      #17191C   FIXED both themes
+--bg-blur:       rgba(247, 247, 245, 0.82)
 ```
 
-Dark, `[data-theme="dark"]` on `<html>`:
-
+Dark (`[data-theme="dark"]` on `<html>`):
 ```
---bg:          #1A1C20   /* LIFTED charcoal, not near black */
---surface:     #232629
---surface-strong: #2C3136
---surface-tint:   #3A2420   /* deep coral brown. ADDED in STEP 43: this
-                               line was documented here and was missing
-                               from style.css, which is what made every
-                               marker unreadable in dark mode. --text on
-                               it is 13.01:1 */
---surface-steel:  #262A2E
---border:      #33383D
---text:        #F2F3F4
---body:        #D4D9DD   /* DERIVED, the mirror of light's --body */
---muted:       #AEB5BB
---faint:       #929DA7   /* the brief's value; passes here */
---accent:       #FF4B32   /* the accent does NOT invert any more */
---accent-hover: #FF8C7B   /* on a dark page the hover is LIGHTER */
---accent-text:  #FF6A55   /* the LIGHTER cut here, darker in light */
---accent-on:    #17191C   /* unchanged: the accent is unchanged */
---accent-glow:  rgba(255, 75, 50, 0.28)
---bg-glow:      rgba(255, 75, 50, 0.07)   /* an alpha here, a hex in light */
---ink-block:    #F2F3F4   /* INVERTS: the light block in a dark grid */
---wordmark:     #22262A
---bg-blur:      rgba(26, 28, 32, 0.86)
---chip-bg:      #101216   /* stat chips, plus a light hairline */
-glow tint:      rgba(255, 75, 50, 0.20)
-particles:      lighter coral pair, alpha x 0.55
+--bg:            #1A1C20   lifted charcoal, not near black
+--bg-glow:       rgba(255, 75, 50, 0.07)
+--surface:       #232629
+--surface-strong:#2C3136
+--surface-tint:  #3A2420   --text on it is 13.01:1
+--surface-steel: #262A2E
+--border:        #33383D
+--text:          #F2F3F4
+--body:          #D4D9DD
+--muted:         #AEB5BB
+--faint:         #929DA7
+--accent:        #FF4B32   does NOT invert
+--accent-hover:  #FF8C7B   lighter on a dark page
+--accent-text:   #FF6A55
+--accent-on:     #17191C
+--accent-glow:   rgba(255, 75, 50, 0.28)
+--bg-blur:       rgba(26, 28, 32, 0.86)
 ```
 
 **Three cuts of coral, and which to use is not a preference.**
 `--accent` #FF4B32 is 3.11:1 on `--bg`: SURFACES and GRAPHICS only, a
 fill, a dot, a bar, an icon, a figure at display size. `--accent-text`
 is for TEXT at any size and clears 4.5:1 on every surface in the
-palette. `--jr-open-year` #FF6A55 is accent text on a dark surface.
+palette. `--accent-on` is text sitting ON a coral fill.
 
-**Three kinds of token, and it matters which is which.**
-1. **THEME** tokens flip: `--text`, `--surface`, `--border`, the rest.
-2. **FIXED** tokens do not, because they are a colour ON something whose
-   own colour never changes: `--brand`, `--on-brand`, `--gr-badge`,
-   `--chip-bg`, `--avatar-bg`, `--overlay`, `--overlay-ink`,
-   `--cursor-ink`, `--hx-head`, `--hx-head-halo`.
-3. **INVERTED** tokens flip the other way: the whole `--vid-*` set and
-   `--gr-figure`. `--vid-*` is the Growth band's palette; the name is
-   historical.
+**THEME tokens flip, FIXED tokens do not.** `--brand` and `--on-brand`
+are a colour on something whose own colour never changes, so they are
+declared once.
 
-There is no fourth kind. Contrast is measured, not assumed: 4.5:1 for
-text, 3:1 for text above 24px and for UI graphics.
+**The hero board.** `--grid-line` (the grid paper) is a THEME token:
+`#E4E1D8` in light, `rgba(255, 255, 255, 0.05)` in dark. Everything ON
+the board is FIXED and keeps its colour in dark mode: `--polaroid`,
+`--polaroid-ink`, `--note-ink` (#17191C), `--note-coral`,
+`--note-yellow`, `--note-white`, `--note-blue`, `--tape-coral`,
+`--tape-grey`. The dotted lines use `--text`.
+
+**The contact band** uses `--ink-bg`: charcoal (`--text`) in light, and
+`--surface-tint` (deep coral brown) in dark, with light text on both. Contrast is measured, not assumed: 4.5:1 for text, 3:1
+for text above 24px and for UI graphics.
 
 ## Live traps
 
-Each of these has cost a step already. The full story is in
-`docs/HISTORY.md` at the step named.
-
-- **The `[data-reveal]` observer writes `index * 100ms` as an INLINE
-  `transition-delay`.** A plain `nth-child` stagger in CSS is silently
-  ignored. Override with `!important` or do not fight it. (STEP 47)
-- **The three nav lists pair BY INDEX** through `data-fly-nav="N"` and
-  `sbLinks[N]` in document order. Same length, same order, changed in
-  the same edit, every time. Nothing throws if they disagree: six
-  labels simply land in the wrong rows. (STEP 36)
-- **A sidebar stat with neither `data-sb-stat` nor `data-sb-late` is
-  INVISIBLE**, not merely unanimated. It starts at `opacity: 0` and the
-  morph is the only thing that fades one up. (STEP 44)
-- **`id="content"` names the Growth band.** The sidebar's dark-panel
-  switch finds it by that id. Do not rename it.
-- **No blur on the hero portrait, ever.** It carries three intersected
-  masks and a `drop-shadow` that reads the masked alpha; `filter` is not
-  composited, so every write re-rasterises the whole stack. (STEP 33)
-- **Portrait PNG: at or under about 1200x1500.** Decoded memory is
-  `width x height x 4` and PNG has no compressed form in RAM. Pixel
-  dimensions, not file size: a 300KB PNG that is 3750px wide crashes an
-  iPhone exactly as an 11MB one does. (STEP 33)
+- **`--surface-tint` must be declared in BOTH theme blocks.** When a note
+  says a token flips, check the dark block for it rather than trusting
+  the note. (STEP 43)
+- **Images: decoded size is what crashes phones.** Keep large PNGs at or
+  under about 1200x1500 pixels. Decoded memory is `width x height x 4`;
+  a 300KB PNG that is 3750px wide crashes an iPhone exactly as an 11MB
+  one does. (STEP 33)
 - **A percentage `max-height` against an indefinite height is ignored.**
   Use a viewport unit. (STEP 47a)
-- **When a note says a token flips, check the dark block for it** rather
-  than trusting the note. A pair where one flips and the other silently
-  does not is worse than two that both stay put. (STEP 43)
-- **`--surface-tint` must be declared in BOTH theme blocks.**
-- **Do not reintroduce the `--cv-*` tokens** for a single bubble.
-- **Do not ship `_baseline-*` images.** `_baseline-step33` holds the
-  only high-resolution portrait and `_baseline-step18` the only
-  uncropped collages, which is why they are tracked.
-- **`tools/` is build tooling and is not deployed.** The three-files
-  rule is about the SITE.
+- **The header and footer exist in every page.** Changing one file only
+  leaves the site inconsistent and nothing warns you.
+- **EN and FR twins move together**, including the hreflang links on both.
+- **The hero board is a fixed 820 x 660 canvas.** Every piece is placed in
+  percentages and sized in `cqw`, and the SVG curves use the same
+  `viewBox`. Moving a note means moving the end of its curve too, in both
+  home pages.
+- **`tools/` is build tooling and is not deployed.**
+- **The old one-page site is archived on the old-site branch and tag**
+  (`old-site`, `old-site-2026-12-16`), including the only high-resolution
+  portrait (`_baseline-step33`) and the uncropped collages
+  (`_baseline-step18`). Never delete that branch or tag.
 - **Never use em dashes or en dashes in site text**, and that includes
   `alt`, `aria-label`, `<title>` and the social meta tags.
 
 ## Where everything else lives
 
-This file is the rules. Three files hold the rest, and none of them is
-loaded unless you open it.
-
-- **`docs/CURRENT.md`** what the page IS: every section in order, all
-  the copy, the assets, the positioning line, the design detail and the
-  measurements. Read it before editing a section.
-- **`docs/HISTORY.md`** why it is that way: one entry per STEP, the
-  reasoning, the measurements, and what was tried and rejected. Read the
-  relevant entry before undoing a decision.
+- **`docs/CURRENT.md`** and **`docs/HISTORY.md`** describe the OLD
+  one-page site: its copy, assets, measurements and the reasoning behind
+  each STEP. Useful as a source of real copy and facts; not a
+  description of the new structure.
 - **`docs/BUILD.md`** the share card generator and `tools/fonts`.
+- **`content/blog/`** the blog posts, one markdown file per language,
+  with front matter (title, slug, lang, translation, description, date).
 
-**Anything in those three is explanation, not instruction.** If you find
-a rule in them that is not also here, it is in the wrong file: lift it
+**Anything in those is explanation, not instruction.** If you find a
+rule in them that is not also here, it is in the wrong file: lift it
 into Live traps above.
 
 ## Working style
