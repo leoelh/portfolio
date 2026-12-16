@@ -5,6 +5,7 @@ lang: en
 translation: fr/blog/conclure-150-ventes-saas
 description: "150+ B2B SaaS sales in under 3 months, through WhatsApp, Instagram and calls, with a 7-day money-back guarantee and a setup meeting. What worked and why."
 date: 2026-12-16
+order: 2
 author: Mohamed Elhayyany
 tags: [sales, business development, SaaS, WhatsApp]
 related: /work/egrow-growth/

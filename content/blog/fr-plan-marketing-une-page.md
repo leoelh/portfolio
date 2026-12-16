@@ -5,6 +5,7 @@ lang: fr
 translation: blog/one-page-marketing-plan
 description: "Le 1-Page Marketing Plan d'Allan Dib découpe le marketing en neuf cases : avant, pendant et après la vente. Voici chaque case, remplie avec un travail que j'ai réellement fait."
 date: 2026-12-16
+order: 1
 author: Mohamed Elhayyany
 tags: [stratégie marketing, croissance, méthodes]
 related: /fr/work/

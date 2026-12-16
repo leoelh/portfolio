@@ -5,6 +5,7 @@ lang: fr
 translation: blog/whatsapp-lead-to-meeting-funnel
 description: "L'automatisation WhatsApp en 27 étapes qui a fait passer la conversion d'une agence d'études à l'étranger de 2 % à 5 %, tout en maîtrisant les coûts."
 date: 2026-12-14
+order: 6
 author: Mohamed Elhayyany
 tags: [automatisation, API WhatsApp, Meta Lead Ads, génération de leads, Maroc]
 related: /fr/work/welblane-funnel/

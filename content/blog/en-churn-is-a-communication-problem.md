@@ -5,6 +5,7 @@ lang: en
 translation: fr/blog/le-churn-est-un-probleme-de-communication
 description: "A large SaaS account was about to leave over slow support. The real cause was one rule nobody had explained. Here is what it taught me about churn."
 date: 2026-12-14
+order: 7
 author: Mohamed Elhayyany
 tags: [customer success, churn, retention, SaaS]
 related: /work/account-save/

@@ -5,6 +5,7 @@ lang: en
 translation: fr/blog/gerer-tout-le-parcours-client
 description: "Most people own one slice of the customer journey. Running marketing, sales and customer success together changes what you promise, and who you attract."
 date: 2026-12-16
+order: 5
 author: Mohamed Elhayyany
 tags: [marketing strategy, sales, customer success]
 related: /work/

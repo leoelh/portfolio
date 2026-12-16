@@ -5,6 +5,7 @@ lang: en
 translation: fr/blog/diriger-une-equipe-de-12
 description: "Promoted to lead 12 people on a global platform account, I learned that most team problems are not motivation problems. They are communication problems."
 date: 2026-12-16
+order: 3
 author: Mohamed Elhayyany
 tags: [leadership, team management, communication]
 related: /about/

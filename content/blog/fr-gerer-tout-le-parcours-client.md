@@ -5,6 +5,7 @@ lang: fr
 translation: blog/own-the-whole-customer-journey
 description: "La plupart des gens gèrent une seule partie du parcours client. Gérer ensemble le marketing, la vente et le customer success change ce qu'on promet, et qui on attire."
 date: 2026-12-16
+order: 5
 author: Mohamed Elhayyany
 tags: [stratégie marketing, vente, customer success]
 related: /fr/work/

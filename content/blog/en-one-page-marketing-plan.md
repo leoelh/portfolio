@@ -5,6 +5,7 @@ lang: en
 translation: fr/blog/plan-marketing-une-page
 description: "Allan Dib's 1-Page Marketing Plan splits marketing into nine squares: before, during and after the sale. Here is each square, filled in with work I have actually done."
 date: 2026-12-16
+order: 1
 author: Mohamed Elhayyany
 tags: [marketing strategy, growth, frameworks]
 related: /work/

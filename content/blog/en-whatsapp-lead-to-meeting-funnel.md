@@ -5,6 +5,7 @@ lang: en
 translation: fr/blog/tunnel-meta-lead-ads-whatsapp
 description: "The 27-step WhatsApp automation that took a study abroad agency's lead-to-customer conversion from 2% to 5%, and how it keeps messaging costs down."
 date: 2026-12-14
+order: 6
 author: Mohamed Elhayyany
 tags: [automation, WhatsApp API, Meta Lead Ads, lead generation, Morocco]
 related: /work/welblane-funnel/

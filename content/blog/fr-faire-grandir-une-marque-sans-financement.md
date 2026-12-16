@@ -5,6 +5,7 @@ lang: fr
 translation: blog/grow-a-brand-without-funding
 description: "Postry, ma marque de décoration murale, a vendu plus de 300 affiches et atteint 10 000 abonnés Instagram en 3 mois, rentable chaque mois sans financement. Voici la réflexion derrière."
 date: 2026-12-16
+order: 4
 author: Mohamed Elhayyany
 tags: [croissance, création de marque, réseaux sociaux, DTC]
 related: /fr/work/postry/

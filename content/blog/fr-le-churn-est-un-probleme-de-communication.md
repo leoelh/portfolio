@@ -5,6 +5,7 @@ lang: fr
 translation: blog/churn-is-a-communication-problem
 description: "Un gros compte SaaS allait partir à cause d'un support trop lent. La vraie cause : une règle que personne n'avait expliquée. Ce que j'en ai appris sur le churn."
 date: 2026-12-14
+order: 7
 author: Mohamed Elhayyany
 tags: [customer success, churn, fidélisation, SaaS]
 related: /fr/work/account-save/

@@ -1941,3 +1941,86 @@ main.page > .cs-cta:last-child {
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .contact-card--primary { grid-column: 1 / -1; }
 }
+
+
+/* ---------- 12. Blog ---------- */
+
+/* Post header: date, then the title */
+.post-head {
+  padding-block: var(--space-7) var(--space-6);
+}
+
+.post-head h1 {
+  max-width: 48rem;
+  margin: 0;
+  font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+  text-wrap: balance;
+}
+
+/* The article body: one readable column */
+.prose {
+  max-width: 42rem;
+  padding-bottom: var(--space-7);
+  font-size: 1.125rem;
+}
+
+@media (min-width: 48rem) {
+  .prose { font-size: var(--fs-lg); }
+}
+
+.prose p {
+  margin-bottom: var(--space-5);
+}
+
+.prose h2 {
+  margin: var(--space-7) 0 var(--space-4);
+  font-size: var(--fs-xl);
+  text-wrap: balance;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 var(--space-5);
+  padding-left: 1.4em;
+}
+
+.prose li + li {
+  margin-top: var(--space-3);
+}
+
+/* A sub-list inside a list item, such as the two button labels */
+.prose li > ul {
+  margin: var(--space-3) 0 0;
+}
+
+.prose li::marker {
+  color: var(--accent-text);
+}
+
+.prose ol li::marker {
+  font: 500 0.85em var(--font-mono);
+}
+
+.prose strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.prose hr {
+  margin: var(--space-7) 0 var(--space-6);
+  border: 0;
+  border-top: var(--border-width) solid var(--border);
+}
+
+.prose > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Index and home cards: the date sits where the topic label would */
+.post-card time {
+  display: block;
+  margin-bottom: var(--space-3);
+  color: var(--muted);
+  font: 500 var(--fs-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+}

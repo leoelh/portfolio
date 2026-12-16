@@ -5,6 +5,7 @@ lang: en
 translation: fr/blog/faire-grandir-une-marque-sans-financement
 description: "Postry, my wall art brand, sold 300+ posters and reached 10,000 Instagram followers in 3 months, profitable every month with no funding. Here is the thinking behind it."
 date: 2026-12-16
+order: 4
 author: Mohamed Elhayyany
 tags: [growth, brand building, social media, DTC]
 related: /work/postry/

@@ -5,6 +5,7 @@ lang: fr
 translation: blog/leading-a-team-of-12
 description: "Promu chef d'une équipe de 12 personnes sur le compte d'une plateforme mondiale, j'ai appris que la plupart des problèmes d'équipe ne sont pas des problèmes de motivation, mais de communication."
 date: 2026-12-16
+order: 3
 author: Mohamed Elhayyany
 tags: [leadership, management d'équipe, communication]
 related: /fr/about/

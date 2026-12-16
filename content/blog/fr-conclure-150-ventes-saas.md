@@ -5,6 +5,7 @@ lang: fr
 translation: blog/close-150-saas-sales
 description: "Chez SafeApps (eGrow), j'ai conclu plus de 150 ventes en moins de 3 mois. Voici ce qui a fait la différence, vu à travers l'équation de valeur d'Alex Hormozi."
 date: 2026-12-16
+order: 2
 author: Mohamed Elhayyany
 tags: [vente, SaaS, croissance, offre]
 related: /fr/work/egrow-growth/
