@@ -1019,7 +1019,7 @@ main.home {
   }
 }
 
-/* Entrance: plays once on load, off under reduced motion. Centre
+/* Entrance: plays once on load, for every visitor. Centre
    polaroid, desk polaroid, the four notes 0.15s apart, then the lines.
    After it, the pieces float a few pixels on slow loops, each out of
    step with the others, and a note lifts and straightens on hover.
@@ -1043,51 +1043,49 @@ main > .hero {
   to { stroke-dashoffset: 0; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .hero__text {
-    animation: fade-in var(--dur) var(--ease) both;
-  }
-
-  .polaroid,
-  .note {
-    animation:
-      board-pop 0.4s var(--ease-pop) var(--d, 0s) backwards,
-      board-float var(--f, 8s) ease-in-out var(--fd, 0s) infinite alternate;
-  }
-
-  .note {
-    animation-duration: 0.3s, var(--f, 8s);
-    transition: translate var(--dur-lift) var(--ease), rotate var(--dur-lift) var(--ease), scale var(--dur-lift) var(--ease);
-  }
-
-  .polaroid--main { --d: 0.1s; --f: 9s; --fd: -3s; }
-  .polaroid--desk { --d: 0.3s; --f: 7.5s; --fd: -6s; }
-  .note--1 { --d: 0.55s; --f: 7s; --fd: -1s; }
-  .note--2 { --d: 0.7s; --f: 8.5s; --fd: -5s; }
-  .note--3 { --d: 0.85s; --f: 6.5s; --fd: -2.5s; }
-  .note--4 { --d: 1s; --f: 8s; --fd: -4s; }
-
-  .board {
-    transition: transform 0.8s var(--ease);
-  }
-
-  @media (hover: hover) {
-    .note:hover {
-      z-index: 3;
-      translate: 0 -6px;
-      rotate: 0deg;
-      scale: 1.04;
-    }
-  }
-
-  .board__draw {
-    animation: board-draw 0.45s ease-out var(--d, 1.2s) both;
-  }
-
-  .board__draw:nth-of-type(2) { --d: 1.25s; }
-  .board__draw:nth-of-type(3) { --d: 1.3s; }
-  .board__draw:nth-of-type(4) { --d: 1.35s; }
+.hero__text {
+  animation: fade-in var(--dur) var(--ease) both;
 }
+
+.polaroid,
+.note {
+  animation:
+    board-pop 0.4s var(--ease-pop) var(--d, 0s) backwards,
+    board-float var(--f, 8s) ease-in-out var(--fd, 0s) infinite alternate;
+}
+
+.note {
+  animation-duration: 0.3s, var(--f, 8s);
+  transition: translate var(--dur-lift) var(--ease), rotate var(--dur-lift) var(--ease), scale var(--dur-lift) var(--ease);
+}
+
+.polaroid--main { --d: 0.1s; --f: 9s; --fd: -3s; }
+.polaroid--desk { --d: 0.3s; --f: 7.5s; --fd: -6s; }
+.note--1 { --d: 0.55s; --f: 7s; --fd: -1s; }
+.note--2 { --d: 0.7s; --f: 8.5s; --fd: -5s; }
+.note--3 { --d: 0.85s; --f: 6.5s; --fd: -2.5s; }
+.note--4 { --d: 1s; --f: 8s; --fd: -4s; }
+
+.board {
+  transition: transform 0.8s var(--ease);
+}
+
+@media (hover: hover) {
+  .note:hover {
+    z-index: 3;
+    translate: 0 -6px;
+    rotate: 0deg;
+    scale: 1.04;
+  }
+}
+
+.board__draw {
+  animation: board-draw 0.45s ease-out var(--d, 1.2s) both;
+}
+
+.board__draw:nth-of-type(2) { --d: 1.25s; }
+.board__draw:nth-of-type(3) { --d: 1.3s; }
+.board__draw:nth-of-type(4) { --d: 1.35s; }
 
 .numbers {
   display: grid;
@@ -1820,8 +1818,8 @@ main.page {
 
 /* ---------- 9. Motion ----------
    Load fade, scroll reveal, count-up, hover lift and the home footprint
-   trail. Only transform and opacity animate. Everything is switched off
-   under prefers-reduced-motion (the last block of this section). */
+   trail. Only transform and opacity animate. By the owner's choice it
+   runs for every visitor, whatever their reduced-motion setting. */
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -1840,7 +1838,7 @@ main > * {
 /* Scroll reveal. site.js marks content that starts below the first
    screen with .rv (hidden, 16px low), swaps it to .rv-in as it enters,
    cards in a row 80ms apart (--i), then settles it as .rv-done. Without
-   JavaScript, or under reduced motion, nothing is ever hidden. */
+   JavaScript, nothing is ever hidden. */
 .rv,
 .rv-in,
 .rv-done {
@@ -1914,16 +1912,6 @@ main > * {
 .trail__print.is-new {
   fill: var(--accent);
   opacity: 0.9;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
 }
 
 

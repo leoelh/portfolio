@@ -2,8 +2,8 @@
    hero parallax, home footprint trail). No libraries.
    The saved theme is applied earlier, by the small inline script in each
    page's <head>, so the page never flashes the wrong colours.
-   Motion only ever changes transform and opacity, and none of it runs
-   under prefers-reduced-motion. */
+   Motion only ever changes transform and opacity. By the owner's choice
+   it runs for every visitor, whatever their reduced-motion setting. */
 (function () {
   'use strict';
 
@@ -67,7 +67,6 @@
 
   /* ---------- Motion ---------- */
   var mq = function (q) { return window.matchMedia ? window.matchMedia(q).matches : false; };
-  var reduce = mq('(prefers-reduced-motion: reduce)');
   var hasIO = 'IntersectionObserver' in window;
   var each = function (list, fn) { Array.prototype.forEach.call(list, fn); };
 
@@ -75,7 +74,7 @@
      fade and rise as they enter; cards entering together are staggered.
      Content already on screen is never hidden, so nothing flashes. */
   function reveal() {
-    if (reduce || !hasIO) return;
+    if (!hasIO) return;
     var sel = ['.reveal', '.grid > *', '.numbers > *', '.playbook__row', '.timeline > *', '.contact-grid > *', '.facts > *']
       .map(function (s) { return 'main ' + s; }).join(',');
     var fold = window.innerHeight * 0.92;
@@ -112,7 +111,7 @@
      their own separators, prefixes and suffixes. */
   function countUp() {
     var els = document.querySelectorAll('[data-count]');
-    if (!els.length || reduce || !hasIO) return;
+    if (!els.length || !hasIO) return;
     var NUM = /\d{1,3}(?:[,  ]\d{3})+|\d+/g;
 
     function fmt(n, sep) {
@@ -180,7 +179,7 @@
   function parallax() {
     var hero = document.querySelector('.hero');
     var board = hero && hero.querySelector('.board');
-    if (!board || reduce || !mq('(hover: hover) and (pointer: fine)')) return;
+    if (!board || !mq('(hover: hover) and (pointer: fine)')) return;
     var x = 0;
     var y = 0;
     var raf = 0;
@@ -218,12 +217,18 @@
     svg.setAttribute('class', 'trail');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('focusable', 'false');
-    /* One right shoe, toe up, centred on 0,0 and 18 units long: a sole
-       and a heel. Left prints are the same shape mirrored. */
+    /* One right sneaker print, toe up, centred on 0,0 and 26 units long:
+       the sole (wide at the ball, curving in at the arch on the inner,
+       left side) and a separate heel, with thin tread lines cut across
+       both. Left prints are the same shape mirrored. */
     svg.innerHTML =
       '<defs><symbol id="trail-print" overflow="visible">' +
-      '<path d="M0.8 -9C3.9 -9 4.9 -5.6 4.4 -2.6C4 0 2.5 1.8 0.2 1.8C-2 1.8 -3.1 0.3 -3.3 -2C-3.5 -5.2 -2.7 -9 0.8 -9Z"/>' +
-      '<path d="M0.2 3.6C2.3 3.6 3 5 3 6.5C3 8.2 1.8 9 0.2 9C-1.4 9 -2.6 8.2 -2.6 6.5C-2.6 5 -1.9 3.6 0.2 3.6Z"/>' +
+      '<path fill-rule="evenodd" d="' +
+      'M-0.6 -13C2.8 -13 4.7 -10.3 4.7 -6.8C4.7 -3.4 3.9 -0.4 3.2 3C2.2 4 -0.6 4 -1.4 3' +
+      'C-1.8 1.2 -1.8 -0.8 -3 -3C-4.3 -5.4 -4.7 -8.4 -4.2 -10.6C-3.7 -12.4 -2.5 -13 -0.6 -13Z' +
+      'M-2.9 -9.6L3.5 -10.3V-9.2L-2.9 -8.5Z M-3.4 -6.2L3.9 -6.9V-5.8L-3.4 -5.1Z M-2.2 -2.6L3.6 -3.2V-2.1L-2.2 -1.5Z' +
+      'M0.3 4.8C2.4 4.8 3.3 6.6 3.2 9C3.1 11.6 1.9 13 0.2 13C-1.5 13 -2.9 11.6 -2.9 9C-2.9 6.6 -1.8 4.8 0.3 4.8Z' +
+      'M-2 9.5L2.4 8.9V10L-2 10.6Z"/>' +
       '</symbol></defs><path class="trail__path" fill="none" stroke="none"/><g></g>';
     main.appendChild(svg);
 
@@ -329,10 +334,10 @@
       path.setAttribute('d', rounded(pts, 40));
 
       var len = path.getTotalLength();
-      var step = phone ? 30 : 50;
-      var size = phone ? 11 : 18;
-      var off = phone ? 3.5 : 6;
-      var k = size / 18;
+      var step = phone ? 34 : 54;
+      var size = phone ? 17 : 24;
+      var off = phone ? 4.5 : 8;
+      var k = size / 26;
       var frag = document.createDocumentFragment();
       var last = -Infinity;
       prints = [];
@@ -366,11 +371,7 @@
       group.appendChild(frag);
       mainTop = main.getBoundingClientRect().top + window.pageYOffset;
 
-      if (reduce) {
-        prints.forEach(function (u) { u.classList.add('is-on'); });
-      } else {
-        update();
-      }
+      update();
     }
 
     function update() {
@@ -379,6 +380,9 @@
       var n = shown;
       while (n < prints.length && at[n] <= t) n++;
       while (n > 0 && at[n - 1] > t) n--;
+      /* The first steps under the board always show, so the trail is
+         there from the top of the page. */
+      n = Math.max(n, Math.min(3, prints.length));
       var lo = Math.max(0, Math.min(shown, n) - 10);
       var hi = Math.max(shown, n);
       for (var i = lo; i < hi; i++) {
@@ -402,11 +406,9 @@
     else window.addEventListener('resize', rebuild);
     build();
 
-    if (!reduce) {
-      window.addEventListener('scroll', function () {
-        if (!raf) raf = requestAnimationFrame(update);
-      }, { passive: true });
-    }
+    window.addEventListener('scroll', function () {
+      if (!raf) raf = requestAnimationFrame(update);
+    }, { passive: true });
   }
 
   reveal();

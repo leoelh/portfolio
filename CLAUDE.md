@@ -68,15 +68,20 @@ When compacting, keep only: current task, decisions made, files changed, and ope
   - **Footprint trail (home only):** shoe prints walk from the hero
     board to the contact band as the page scrolls, down the side
     margins and across the empty gaps between sections, never under
-    text. Newest print coral, older ones faint. Straight line in the
-    left margin on a phone.
+    text. Each print is a sneaker sole (arch curve, tread lines) and a
+    separate heel, left and right mirrored, about 24px long (17px on a
+    phone). The first 3 show at the top; the rest appear step by step
+    and leave in reverse on scroll up. Newest print coral, older ones
+    faint. Straight line in the left margin on a phone.
 - **Motion limits.** Only `transform` and `opacity` animate (a shadow
   fades in on its own layer, it is never animated itself). Small
   distances, nothing loops except the hero float, no libraries (CSS
   transitions, IntersectionObserver and `requestAnimationFrame`). No
-  layout shift. **Under `prefers-reduced-motion` all of it is off:**
-  every animation and transition stops, nothing is hidden, figures show
-  their final value, and the footprint trail shows whole and static.
+  layout shift.
+- **Reduced motion is NOT honoured, by the owner's choice.** All of the
+  motion above runs for every visitor, whatever their
+  `prefers-reduced-motion` setting. Do not add `prefers-reduced-motion`
+  rules or checks back unless the owner asks.
 - Dark mode: `data-theme` on `<html>`, saved in `localStorage` under the
   key `theme`. With no saved choice it follows the visitor's system
   setting. A small inline script in each `<head>` applies it before the
