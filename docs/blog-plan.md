@@ -4,11 +4,11 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 ## 1. Customer success fundamentals (50)
 1. [x] What does a Technical Customer Success Manager actually do?
 2. [x] A SaaS customer onboarding checklist that prevents early churn
-3. [ ] Customer success vs customer support: the real difference
-4. [ ] Customer success vs account management: who owns what
+3. [x] Customer success vs customer support: the real difference
+4. [x] Customer success vs account management: who owns what
 5. [ ] The first 30 days of a new SaaS client: a week by week plan
 6. [ ] How to run a kickoff call that sets the client up to succeed
-7. [ ] Time to value: why the first win decides retention
+7. [x] Time to value: why the first win decides retention
 8. [ ] How to define success with a client before they start
 9. [ ] How to write a success plan a client will actually read
 10. [ ] What a customer health score is, and how to build a simple one
@@ -56,7 +56,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 ## 2. Churn and retention (50)
 51. [x] Six early warning signs a SaaS client is about to churn
 52. [ ] Why most churn is a communication problem, not a product problem
-53. [ ] How to run a churn interview
+53. [x] How to run a churn interview
 54. [ ] Questions to ask a client who wants to cancel
 55. [ ] Save offers: when a discount helps and when it hurts
 56. [ ] How to build a churn early warning list in a spreadsheet
@@ -106,12 +106,12 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 100. [ ] What a year with a saved account taught me
 
 ## 3. Sales and business development (50)
-101. [ ] How to sell SaaS to small business owners
+101. [x] How to sell SaaS to small business owners
 102. [ ] Warm leads vs cold leads: where to spend your time
 103. [ ] How to qualify a lead in five questions
 104. [ ] Discovery calls: what to ask before you pitch
 105. [ ] How to run a sales demo that focuses on the client's problem
-106. [ ] How to handle "it's too expensive"
+106. [x] How to handle "it's too expensive"
 107. [ ] How to handle "I need to think about it"
 108. [ ] How to handle "we already use another tool"
 109. [ ] Risk reversal: why guarantees help you close
@@ -159,7 +159,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 
 ## 4. WhatsApp and automation (50)
 151. [x] WhatsApp order confirmation for e-commerce with cash on delivery
-152. [ ] WhatsApp Business app vs WhatsApp Business API
+152. [x] WhatsApp Business app vs WhatsApp Business API
 153. [ ] How the WhatsApp Business API works, explained simply
 154. [ ] WhatsApp message templates: how approval works
 155. [ ] WhatsApp buttons vs free text replies
@@ -211,7 +211,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 
 ## 5. Paid ads and lead generation (50)
 201. [x] Meta lead ads: why the follow-up matters more than the ad
-202. [ ] Meta lead forms vs landing pages
+202. [x] Meta lead forms vs landing pages
 203. [ ] How to write lead form questions that qualify
 204. [ ] Meta Conversions API explained simply
 205. [ ] Why your Meta ads attribution is wrong
@@ -314,7 +314,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 300. [ ] Growing to 10,000 followers in three months: the lessons
 
 ## 7. E-commerce operations (40)
-301. [ ] Cash on delivery: pros and cons for online stores
+301. [x] Cash on delivery: pros and cons for online stores
 302. [ ] Reducing refused deliveries
 303. [ ] Choosing a delivery company in Morocco
 304. [ ] Order confirmation rate: what it is and how to raise it
@@ -356,7 +356,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 340. [ ] Building an e-commerce brand step by step
 
 ## 8. Team leadership and management (40)
-341. [ ] Leading a team for the first time
+341. [x] Leading a team for the first time
 342. [ ] Setting clear individual targets
 343. [ ] Making progress visible to the team
 344. [ ] Balancing quality and volume
