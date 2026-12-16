@@ -1577,6 +1577,16 @@ main.cs {
   font-size: var(--fs-base);
 }
 
+/* A title-only card has no space left under its heading */
+.card h3:last-child {
+  margin-bottom: 0;
+}
+
+/* Keeps a hyphenated word such as "e-commerce" on one line */
+.nowrap {
+  white-space: nowrap;
+}
+
 /* A figure inside a section: rounded, bordered, opens full size */
 .cs-figure {
   margin: var(--space-6) 0 0;
