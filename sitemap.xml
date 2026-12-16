@@ -1,7 +1,228 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://mohamedelhayyany.com/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/about/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/about/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/about/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/about/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/churn-is-a-communication-problem/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/churn-is-a-communication-problem/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/le-churn-est-un-probleme-de-communication/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/churn-is-a-communication-problem/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/close-150-saas-sales/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/close-150-saas-sales/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/conclure-150-ventes-saas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/close-150-saas-sales/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/conclure-150-ventes-saas/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/close-150-saas-sales/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/conclure-150-ventes-saas/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/close-150-saas-sales/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/diriger-une-equipe-de-12/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/leading-a-team-of-12/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/diriger-une-equipe-de-12/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/leading-a-team-of-12/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/faire-grandir-une-marque-sans-financement/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/grow-a-brand-without-funding/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/faire-grandir-une-marque-sans-financement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/grow-a-brand-without-funding/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/gerer-tout-le-parcours-client/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/own-the-whole-customer-journey/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/gerer-tout-le-parcours-client/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/own-the-whole-customer-journey/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/grow-a-brand-without-funding/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/grow-a-brand-without-funding/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/faire-grandir-une-marque-sans-financement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/grow-a-brand-without-funding/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/le-churn-est-un-probleme-de-communication/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/churn-is-a-communication-problem/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/le-churn-est-un-probleme-de-communication/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/churn-is-a-communication-problem/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/leading-a-team-of-12/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/leading-a-team-of-12/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/diriger-une-equipe-de-12/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/leading-a-team-of-12/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/one-page-marketing-plan/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/one-page-marketing-plan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/plan-marketing-une-page/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/one-page-marketing-plan/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/own-the-whole-customer-journey/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/own-the-whole-customer-journey/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/gerer-tout-le-parcours-client/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/own-the-whole-customer-journey/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/plan-marketing-une-page/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/one-page-marketing-plan/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/plan-marketing-une-page/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/one-page-marketing-plan/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/tunnel-meta-lead-ads-whatsapp/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/tunnel-meta-lead-ads-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/tunnel-meta-lead-ads-whatsapp/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/contact/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/contact/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/work/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/work/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/work/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/work/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/work/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/work/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/work/account-save/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/work/account-save/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/work/account-save/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/work/account-save/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/work/account-save/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/work/account-save/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/work/account-save/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/work/account-save/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/work/egrow-growth/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/work/egrow-growth/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/work/egrow-growth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/work/egrow-growth/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/work/egrow-growth/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/work/egrow-growth/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/work/egrow-growth/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/work/egrow-growth/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/work/postry/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/work/postry/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/work/postry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/work/postry/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/work/postry/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/work/postry/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/work/postry/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/work/postry/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/work/welblane-funnel/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/work/welblane-funnel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/work/welblane-funnel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/work/welblane-funnel/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/work/welblane-funnel/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/work/welblane-funnel/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/work/welblane-funnel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/work/welblane-funnel/"/>
   </url>
 </urlset>

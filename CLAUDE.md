@@ -80,8 +80,14 @@ When compacting, keep only: current task, decisions made, files changed, and ope
 - **The header and footer are copied into every page** (there is no
   build step to include them). A change to either is made in every
   `.html` file of the site in the same edit, EN, FR and `404.html`.
-- `sitemap.xml` and `robots.txt` still describe the one-page site. They
-  are updated for the new pages before the merge, never deleted.
+- `sitemap.xml` lists every EN and FR page (not `404.html`) with its
+  hreflang alternates, matching each page's `<head>`. `robots.txt` allows
+  everything except `/tools/`. A page added or removed is added to or
+  removed from the sitemap in the same edit. Neither file is ever deleted.
+- **Every page has its own share card** in `assets/og/<lang>-<page>.jpg`
+  (1200x630, under 300 KB), drawn by `tools/build-og-image.ps1 -Manifest`
+  (see `docs/BUILD.md`). `og:image`, `twitter:image`, both image alts and
+  any Article or BlogPosting `image` point at it. A new page needs a card.
 
 ## Every page needs
 - `<meta charset="utf-8">` as the first line inside `<head>`.

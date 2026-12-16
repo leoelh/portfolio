@@ -29,7 +29,13 @@ param(
     [string] $PreviewDir,
 
     # Hard ceiling. The quality search steps down until the file fits.
-    [int] $MaxBytes = 300000
+    [int] $MaxBytes = 300000,
+
+    # Batch mode for the per-page cards: a UTF-8 JSON list of
+    # { "title": "...", "out": "en-home.jpg" }. Each card is written to
+    # $OutDir. Without -Manifest the script builds the single default card.
+    [string] $Manifest,
+    [string] $OutDir
 )
 
 $ErrorActionPreference = 'Stop'
@@ -39,15 +45,16 @@ $root = Split-Path -Parent $PSScriptRoot
 Set-Location $root
 
 # ---------------------------------------------------------------- the palette
-# These are the live values from style.css. If the palette moves, move them.
+# These are the light-theme tokens from css/site.css. If the palette moves, move them.
 function Hex([string] $h) { [System.Windows.Media.ColorConverter]::ConvertFromString($h) }
 
-$BG       = Hex '#d6d0c1'   # --bg,       warm beige page background
-$SURFACE  = Hex '#e3dfd3'   # --surface,  the disc behind the portrait
-$TEXT     = Hex '#111111'   # --text,     the name
-$BODY     = Hex '#4a463d'   # --body,     the role title
-$MUTED    = Hex '#5c574c'   # --muted,    the domain
-$YELLOW   = Hex '#f5e500'   # --accent-2, a surface only, never a foreground
+$BG       = Hex '#F7F7F5'   # --bg,         warm off white page ground
+$SURFACE  = Hex '#FFFFFF'   # --surface,    the disc behind the portrait (default card)
+$TEXT     = Hex '#17191C'   # --text,       the name and the page title
+$BODY     = Hex '#3A4047'   # --body,       the role title
+$MUTED    = Hex '#5A6169'   # --muted,      the domain
+$ACCENT   = Hex '#FF4B32'   # --accent,     a shape only (the rule, the disc), never text
+$GRID     = Hex '#ECEAE4'   # a lighter cut of --grid-line, the hero's grid paper
 $BORDER   = [System.Windows.Media.Color]::FromArgb(20, 0, 0, 0)   # --border, 0.08 alpha
 
 # ------------------------------------------------------------------ the frame
@@ -203,6 +210,125 @@ function Wrap-Text([string] $s, $face, [double] $size, [double] $maxW) {
     return $lines
 }
 
+# -------------------------------------------------------------- encode it
+function Save-Jpeg($source, [string] $path, [int] $maxBytes) {
+    $quality = 90
+    while ($true) {
+        $enc = New-Object System.Windows.Media.Imaging.JpegBitmapEncoder
+        $enc.QualityLevel = $quality
+        $enc.Frames.Add([System.Windows.Media.Imaging.BitmapFrame]::Create($source))
+        $ms = New-Object IO.MemoryStream
+        $enc.Save($ms)
+        $bytes = $ms.ToArray()
+        $ms.Dispose()
+        if ($bytes.Length -le $maxBytes -or $quality -le 60) {
+            $dir = Split-Path -Parent $path
+            if ($dir -and -not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
+            [IO.File]::WriteAllBytes($path, $bytes)
+            return [pscustomobject]@{ Quality = $quality; Bytes = $bytes.Length }
+        }
+        $quality -= 3
+    }
+}
+
+# ------------------------------------------------- batch mode: per-page cards
+# One card per page: the page title set large across the full width, a coral
+# rule above it, and the portrait and name as one row centred at the bottom.
+# The title may run outside the centre square; the portrait and the name never
+# do, so a square crop (WhatsApp) still shows who the card is from.
+if ($Manifest) {
+    $tight = New-Object System.Windows.Media.FontFamily((New-Object System.Uri($fontDir + '\')), './#Inter Tight')
+    function TFace([int] $weight) {
+        New-Object System.Windows.Media.Typeface($tight,
+            [System.Windows.FontStyles]::Normal,
+            [System.Windows.FontWeight]::FromOpenTypeWeight($weight),
+            [System.Windows.FontStretches]::Normal)
+    }
+    $P_TITLE = TFace 700; $P_NAME = TFace 600; $P_URL = TFace 400
+    foreach ($f in @(@($P_TITLE, 700), @($P_NAME, 600), @($P_URL, 400))) {
+        $gt = $null
+        if (-not $f[0].TryGetGlyphTypeface([ref] $gt) -or $gt.Weight.ToOpenTypeWeight() -ne $f[1] -or
+            -not ($gt.FamilyNames.Values -contains 'Inter Tight')) {
+            throw "Inter Tight $($f[1]) did not resolve from tools\fonts."
+        }
+    }
+
+    $items = Get-Content -Raw -Encoding UTF8 -Path $Manifest | ConvertFrom-Json
+    if (-not $OutDir) { throw '-OutDir is required with -Manifest.' }
+    if (-not (Test-Path $OutDir)) { New-Item -ItemType Directory -Force -Path $OutDir | Out-Null }
+
+    $portrait = New-Object System.Windows.Media.Imaging.BitmapImage((New-Object System.Uri((Join-Path $root 'assets\images\portrait-cutout.png'))))
+    $P_MARGIN = 80.0                       # title measure is 1200 - 2 x 80 = 1040
+    $P_DISC = 88.0
+    $P_GAP_DISC = 20.0
+    $P_NAME_SIZE = 28.0; $P_URL_SIZE = 18.0
+    $P_ROW_BOTTOM = $CARD_H - 56.0
+    $P_RULE_W = 56.0; $P_RULE_H = 5.0; $P_GAP_RULE = 30.0
+    $P_TOP = 64.0; $P_GAP_ROW = 52.0
+    $NAME = 'Mohamed Elhayyany'; $DOMAIN_P = 'mohamedelhayyany.com'
+
+    foreach ($it in $items) {
+        $title = [string] $it.title
+        # Biggest size at which the title fits in three lines (four as a last resort).
+        $rowTop = $P_ROW_BOTTOM - $P_DISC
+        $room = ($rowTop - $P_GAP_ROW) - $P_TOP - $P_RULE_H - $P_GAP_RULE
+        $size = 72.0
+        while ($true) {
+            $lines = @(Wrap-Text $title $P_TITLE $size ($CARD_W - 2 * $P_MARGIN))
+            $lead = $size * 1.12
+            $maxLines = if ($size -gt 44) { 3 } else { 4 }
+            if (($lines.Count -le $maxLines -and ($lines.Count * $lead) -le $room) -or $size -le 36) { break }
+            $size -= 2
+        }
+        $blockH = $P_RULE_H + $P_GAP_RULE + ($lines.Count * $lead)
+        $blockTop = $P_TOP + (($room + $P_RULE_H + $P_GAP_RULE) - $blockH) / 2
+
+        $v = New-Object System.Windows.Media.DrawingVisual
+        $dc = $v.RenderOpen()
+        $dc.DrawRectangle((New-Object System.Windows.Media.SolidColorBrush($BG)), $null, (New-Object System.Windows.Rect(0, 0, $CARD_W, $CARD_H)))
+        # the hero's grid paper, one line every 32px
+        $gridPen = New-Object System.Windows.Media.Pen((New-Object System.Windows.Media.SolidColorBrush($GRID)), 1)
+        for ($gx = 16; $gx -lt $CARD_W; $gx += 32) { $dc.DrawLine($gridPen, (New-Object System.Windows.Point(($gx + 0.5), 0)), (New-Object System.Windows.Point(($gx + 0.5), $CARD_H))) }
+        for ($gy = 3; $gy -lt $CARD_H; $gy += 32) { $dc.DrawLine($gridPen, (New-Object System.Windows.Point(0, ($gy + 0.5))), (New-Object System.Windows.Point($CARD_W, ($gy + 0.5)))) }
+
+        # coral rule, then the title, each line centred
+        $dc.DrawRoundedRectangle((New-Object System.Windows.Media.SolidColorBrush($ACCENT)), $null,
+            (New-Object System.Windows.Rect(($MID_X - $P_RULE_W / 2), $blockTop, $P_RULE_W, $P_RULE_H)), ($P_RULE_H / 2), ($P_RULE_H / 2))
+        $y = $blockTop + $P_RULE_H + $P_GAP_RULE
+        foreach ($line in $lines) {
+            $ft = New-Text $line $P_TITLE $size $TEXT
+            $dc.DrawText($ft, (New-Object System.Windows.Point(($MID_X - $ft.Width / 2), ($y + ($lead - $ft.Height) / 2))))
+            $y += $lead
+        }
+
+        # portrait disc + name + domain, as one row centred on the card
+        $ftName = New-Text $NAME $P_NAME $P_NAME_SIZE $TEXT
+        $ftUrl = New-Text $DOMAIN_P $P_URL $P_URL_SIZE $MUTED
+        $textW = [Math]::Max($ftName.Width, $ftUrl.Width)
+        $rowW = $P_DISC + $P_GAP_DISC + $textW
+        $rowL = $MID_X - $rowW / 2
+        $c = New-Object System.Windows.Point(($rowL + $P_DISC / 2), ($rowTop + $P_DISC / 2))
+        $dc.DrawEllipse((New-Object System.Windows.Media.SolidColorBrush($ACCENT)), $null, $c, ($P_DISC / 2), ($P_DISC / 2))
+        $dc.PushClip((New-Object System.Windows.Media.EllipseGeometry($c, ($P_DISC / 2), ($P_DISC / 2))))
+        $sc = $P_DISC / 950.0
+        $dc.DrawImage($portrait, (New-Object System.Windows.Rect(($rowL - (535.0 - 475.0) * $sc), ($rowTop + 92.0 * $sc), ($portrait.PixelWidth * $sc), ($portrait.PixelHeight * $sc))))
+        $dc.Pop()
+        $tx = $rowL + $P_DISC + $P_GAP_DISC
+        $textH = $ftName.Height + 2 + $ftUrl.Height
+        $ty = $rowTop + ($P_DISC - $textH) / 2
+        $dc.DrawText($ftName, (New-Object System.Windows.Point($tx, $ty)))
+        $dc.DrawText($ftUrl, (New-Object System.Windows.Point($tx, ($ty + $ftName.Height + 2))))
+        $dc.Close()
+
+        $rtb = New-Object System.Windows.Media.Imaging.RenderTargetBitmap($CARD_W, $CARD_H, 96, 96, [System.Windows.Media.PixelFormats]::Pbgra32)
+        $rtb.Render($v)
+        $r = Save-Jpeg $rtb (Join-Path $OutDir $it.out) $MaxBytes
+        "{0,-44} {1} line(s) at {2}px, row x {3}..{4}, q{5}, {6} KB" -f $it.out, $lines.Count, $size,
+            [math]::Round($rowL), [math]::Round($rowL + $rowW), $r.Quality, [math]::Round($r.Bytes / 1KB, 1)
+    }
+    return
+}
+
 # ----------------------------------------------------------------- the copy
 # The role title at its full length, with the ampersand, which is the form the
 # site uses wherever there is room. The <head> spells out "and" instead; that
@@ -319,9 +445,9 @@ foreach ($line in @($NAME_1, $NAME_2)) {
 }
 $y += $GAP_NAME_RULE
 
-# the yellow rule. Yellow is 1.18:1 on this beige, so it is only ever a shape.
+# the coral rule. --accent is 3.11:1 on --bg, so it is only ever a shape here.
 $dc.DrawRoundedRectangle(
-    (New-Object System.Windows.Media.SolidColorBrush($YELLOW)), $null,
+    (New-Object System.Windows.Media.SolidColorBrush($ACCENT)), $null,
     (New-Object System.Windows.Rect(($MID_X - $RULE_W / 2), $y, $RULE_W, $RULE_H)),
     ($RULE_H / 2), ($RULE_H / 2))
 $y += $RULE_H + $GAP_RULE_TITLE
@@ -341,27 +467,6 @@ $dc.Close()
 $rtb = New-Object System.Windows.Media.Imaging.RenderTargetBitmap(
     $CARD_W, $CARD_H, 96, 96, [System.Windows.Media.PixelFormats]::Pbgra32)
 $rtb.Render($visual)
-
-# -------------------------------------------------------------- encode it
-function Save-Jpeg($source, [string] $path, [int] $maxBytes) {
-    $quality = 90
-    while ($true) {
-        $enc = New-Object System.Windows.Media.Imaging.JpegBitmapEncoder
-        $enc.QualityLevel = $quality
-        $enc.Frames.Add([System.Windows.Media.Imaging.BitmapFrame]::Create($source))
-        $ms = New-Object IO.MemoryStream
-        $enc.Save($ms)
-        $bytes = $ms.ToArray()
-        $ms.Dispose()
-        if ($bytes.Length -le $maxBytes -or $quality -le 60) {
-            $dir = Split-Path -Parent $path
-            if ($dir -and -not (Test-Path $dir)) { New-Item -ItemType Directory -Force -Path $dir | Out-Null }
-            [IO.File]::WriteAllBytes($path, $bytes)
-            return [pscustomobject]@{ Quality = $quality; Bytes = $bytes.Length }
-        }
-        $quality -= 3
-    }
-}
 
 $outPath = if ([IO.Path]::IsPathRooted($OutFile)) { $OutFile } else { Join-Path $root $OutFile }
 $result = Save-Jpeg $rtb $outPath $MaxBytes
