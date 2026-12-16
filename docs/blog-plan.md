@@ -6,17 +6,17 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 2. [x] A SaaS customer onboarding checklist that prevents early churn
 3. [x] Customer success vs customer support: the real difference
 4. [x] Customer success vs account management: who owns what
-5. [ ] The first 30 days of a new SaaS client: a week by week plan
+5. [x] The first 30 days of a new SaaS client: a week by week plan
 6. [ ] How to run a kickoff call that sets the client up to succeed
 7. [x] Time to value: why the first win decides retention
 8. [ ] How to define success with a client before they start
 9. [ ] How to write a success plan a client will actually read
-10. [ ] What a customer health score is, and how to build a simple one
+10. [x] What a customer health score is, and how to build a simple one
 11. [ ] Leading vs lagging indicators in customer success
 12. [ ] How to segment a book of 100+ accounts
 13. [ ] High touch, low touch and tech touch: choosing the right model
 14. [ ] How to prioritise your accounts when everything feels urgent
-15. [ ] How to run a quarterly business review that clients value
+15. [x] How to run a quarterly business review that clients value
 16. [ ] What to put in a QBR deck, slide by slide
 17. [ ] How to handle a client who never shows up to meetings
 18. [ ] How to manage a client with unrealistic expectations
@@ -60,7 +60,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 54. [ ] Questions to ask a client who wants to cancel
 55. [ ] Save offers: when a discount helps and when it hurts
 56. [ ] How to build a churn early warning list in a spreadsheet
-57. [ ] Involuntary churn: failed payments and how to reduce them
+57. [x] Involuntary churn: failed payments and how to reduce them
 58. [ ] How to reduce churn in the first 90 days
 59. [ ] Why clients leave after a successful onboarding
 60. [ ] Usage drop: how to react without sounding desperate
@@ -70,7 +70,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 64. [ ] De-escalation techniques that work with clients
 65. [ ] How to apologise to a client the right way
 66. [ ] How to win back a client who already left
-67. [ ] Renewal conversations: when to start and what to say
+67. [x] Renewal conversations: when to start and what to say
 68. [ ] Annual vs monthly plans: effect on retention
 69. [ ] How to run a renewal campaign for 100 accounts
 70. [ ] Retention for small business clients vs enterprise clients
@@ -108,14 +108,14 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 ## 3. Sales and business development (50)
 101. [x] How to sell SaaS to small business owners
 102. [ ] Warm leads vs cold leads: where to spend your time
-103. [ ] How to qualify a lead in five questions
+103. [x] How to qualify a lead in five questions
 104. [ ] Discovery calls: what to ask before you pitch
 105. [ ] How to run a sales demo that focuses on the client's problem
 106. [x] How to handle "it's too expensive"
 107. [ ] How to handle "I need to think about it"
 108. [ ] How to handle "we already use another tool"
 109. [ ] Risk reversal: why guarantees help you close
-110. [ ] Money-back guarantees for SaaS: how to set one up safely
+110. [x] Money-back guarantees for SaaS: how to set one up safely
 111. [ ] Selling on WhatsApp: a practical guide
 112. [ ] Selling on Instagram DMs without being pushy
 113. [ ] Phone sales tips for SaaS
@@ -164,7 +164,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 154. [ ] WhatsApp message templates: how approval works
 155. [ ] WhatsApp buttons vs free text replies
 156. [ ] Delivery tracking messages on WhatsApp
-157. [ ] Abandoned cart recovery on WhatsApp
+157. [x] Abandoned cart recovery on WhatsApp
 158. [ ] WhatsApp automation for real estate agencies
 159. [ ] WhatsApp automation for service providers
 160. [ ] WhatsApp automation for study abroad agencies
@@ -189,7 +189,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 179. [ ] Email vs WhatsApp for e-commerce notifications
 180. [ ] Automating lead capture from Meta forms
 181. [ ] Automating appointment reminders
-182. [ ] How to reduce no-shows with reminders
+182. [x] How to reduce no-shows with reminders
 183. [ ] Automating payment reminders politely
 184. [ ] Automating review requests after delivery
 185. [ ] Automating order status updates
@@ -263,7 +263,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 
 ## 6. Marketing strategy and brand (50)
 251. [ ] The 1-Page Marketing Plan for a small business
-252. [ ] Positioning: owning one idea in the customer's mind
+252. [x] Positioning: owning one idea in the customer's mind
 253. [ ] Competing on quality instead of price
 254. [ ] How to find your target market
 255. [ ] Writing a message that sounds like your customer
