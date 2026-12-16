@@ -107,8 +107,7 @@ When compacting, keep only: current task, decisions made, files changed, and ope
 - **The new site is written in plain UTF-8.** French and Arabic text goes
   in as normal characters, not HTML entities, so the pages stay readable
   and editable. This covers every `.html` file of the new site (root,
-  `/fr/`, `404.html`), `css/site.css` and `js/site.js`. The old
-  zero-bytes-above-0x7F rule does NOT apply to them.
+  `/fr/`, `404.html`), `css/site.css` and `js/site.js`.
 - `<meta charset="utf-8">` stays first in every `<head>`.
 - Never write any project file with PowerShell, and never read one with
   PowerShell without `-Encoding utf8`. PowerShell 5.1 defaults to the
@@ -116,10 +115,6 @@ When compacting, keep only: current task, decisions made, files changed, and ope
 - **The check after any bulk edit is the mojibake grep:** search the site
   files for `Â` and `â€`. A hit means something read UTF-8 as the
   wrong codepage and wrote it back.
-- **The old one-page files keep the old rule** until they are deleted at
-  the merge: `style.css`, `script.js` and the files in `_deploy/` contain
-  zero bytes above 0x7F, and any non-ASCII character is carried by an
-  entity or a `\u` / CSS escape.
 
 **This file and `docs/` keep their literal characters on purpose** and
 must never be swept: the middle dots in the copy specs, the `±` in the
@@ -266,13 +261,11 @@ for text above 24px and for UI graphics.
   percentages and sized in `cqw`, and the SVG curves use the same
   `viewBox`. Moving a note means moving the end of its curve too, in both
   home pages.
-- **Do not ship `_baseline-*` images.** `_baseline-step33` holds the
-  only high-resolution portrait and `_baseline-step18` the only
-  uncropped collages, which is why they are tracked.
 - **`tools/` is build tooling and is not deployed.**
-- **The old one-page files stay in place until the merge step**:
-  `style.css`, `script.js`, the `*.mjs` scripts, `_deploy/`,
-  `_crashtest/`, `reference/`. Do not delete them before the owner says so.
+- **The old one-page site is archived on the old-site branch and tag**
+  (`old-site`, `old-site-2026-12-16`), including the only high-resolution
+  portrait (`_baseline-step33`) and the uncropped collages
+  (`_baseline-step18`). Never delete that branch or tag.
 - **Never use em dashes or en dashes in site text**, and that includes
   `alt`, `aria-label`, `<title>` and the social meta tags.
 
