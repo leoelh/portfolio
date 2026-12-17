@@ -46,4 +46,4 @@ A discount can make sense for a longer commitment, like an annual plan, because 
 
 ---
 
-*I closed 150+ SaaS sales in under 3 months. [See how](/work/egrow-growth/).*
+*I closed 250+ SaaS sales in 4 months. [See how](/work/egrow-growth/).*

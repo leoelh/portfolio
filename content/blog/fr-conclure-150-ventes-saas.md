@@ -1,9 +1,9 @@
 ---
-title: "Comment j'ai conclu plus de 150 ventes SaaS en moins de 3 mois"
+title: "Comment j'ai conclu plus de 250 ventes SaaS en 4 mois"
 slug: conclure-150-ventes-saas
 lang: fr
 translation: blog/close-150-saas-sales
-description: "Chez SafeApps (eGrow), j'ai conclu plus de 150 ventes en moins de 3 mois. Voici ce qui a fait la différence, vu à travers l'équation de valeur d'Alex Hormozi."
+description: "Chez SafeApps (eGrow), j'ai conclu plus de 250 ventes en 4 mois. Voici ce qui a fait la différence, vu à travers l'équation de valeur d'Alex Hormozi."
 date: 2026-12-16
 order: 2
 author: Mohamed Elhayyany
@@ -11,9 +11,9 @@ tags: [vente, SaaS, croissance, offre]
 related: /fr/work/egrow-growth/
 ---
 
-# Comment j'ai conclu plus de 150 ventes SaaS en moins de 3 mois
+# Comment j'ai conclu plus de 250 ventes SaaS en 4 mois
 
-Chez SafeApps (eGrow), une plateforme SaaS B2B construite sur l'API WhatsApp, j'ai conclu plus de 150 ventes en moins de 3 mois. Ces nouvelles ventes ont porté l'essentiel d'une croissance de 25 % du chiffre d'affaires de l'entreprise en 2 mois.
+Chez SafeApps (eGrow), une plateforme SaaS B2B construite sur l'API WhatsApp, j'ai conclu plus de 250 ventes en 4 mois. Ces nouvelles ventes ont porté l'essentiel d'une croissance de 30 % du chiffre d'affaires de l'entreprise sur ces 4 mois.
 
 Le produit permet à une entreprise de gérer ses opérations depuis un seul endroit, sur WhatsApp, avec des intégrations Shopify et des sociétés de livraison. Les abonnements vont de 59 $ à 199 $ par mois. Ceux qui ont le plus acheté étaient des boutiques e-commerce, des entreprises immobilières et des prestataires de services.
 

@@ -33,7 +33,7 @@ La plupart des entreprises ne pensent qu'à une ou deux cases, en général la p
 
 **5. Le suivi des leads.** La plupart des leads ne sont pas prêts le premier jour, et la plupart des entreprises les abandonnent trop tôt. Le parcours WhatsApp de l'agence, en 27 étapes, confirme les informations de chaque lead, réserve le rendez-vous, envoie des rappels à heure fixe et relance quand quelqu'un ne répond pas dans les 2 heures.
 
-**6. La conversion.** Dib appelle cela l'inversion du risque : retirer au client la peur d'acheter. Chez eGrow, une garantie satisfait ou remboursé de 7 jours a fait exactement cela, et j'ai conclu plus de 150 ventes en moins de 3 mois.
+**6. La conversion.** Dib appelle cela l'inversion du risque : retirer au client la peur d'acheter. Chez eGrow, une garantie satisfait ou remboursé de 7 jours a fait exactement cela, et j'ai conclu plus de 250 ventes en 4 mois.
 
 ## Après : transformer des clients en fans
 

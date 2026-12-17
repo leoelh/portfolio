@@ -45,4 +45,4 @@ Des messages courts, des étapes suivantes claires, des réponses rapides. Un pa
 
 ---
 
-*[Voyez comment ces principes ont mené à plus de 150 ventes en moins de 3 mois](/fr/work/egrow-growth/).*
+*[Voyez comment ces principes ont mené à plus de 250 ventes en 4 mois](/fr/work/egrow-growth/).*

@@ -15,7 +15,7 @@ related: /fr/work/egrow-growth/
 
 La plupart des hésitations dans une vente ne portent pas sur le produit. Elles portent sur la peur de payer pour quelque chose qui ne marchera pas. Une garantie retire cette peur. Dans The 1-Page Marketing Plan, Allan Dib appelle cela l'inversion du risque : c'est le vendeur qui porte le risque, pas l'acheteur.
 
-Chez eGrow, une garantie satisfait ou remboursé de 7 jours est l'une des raisons pour lesquelles j'ai conclu plus de 150 ventes en moins de 3 mois.
+Chez eGrow, une garantie satisfait ou remboursé de 7 jours est l'une des raisons pour lesquelles j'ai conclu plus de 250 ventes en 4 mois.
 
 ## Pourquoi ça marche
 
@@ -39,4 +39,4 @@ Une garantie oblige à l'honnêteté. On ne peut pas trop promettre quand on le 
 
 ---
 
-*[Voyez comment une garantie et une réunion de mise en place ont soutenu plus de 150 ventes](/fr/work/egrow-growth/).*
+*[Voyez comment une garantie et une réunion de mise en place ont soutenu plus de 250 ventes](/fr/work/egrow-growth/).*

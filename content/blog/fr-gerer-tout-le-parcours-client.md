@@ -49,7 +49,7 @@ Pour une agence d'études à l'étranger, j'ai construit un parcours WhatsApp en
 
 ## Le résultat
 
-Gérer tout le parcours, c'est ce qui m'a permis d'obtenir des résultats à chaque étape : plus de 50 000 $ de budget publicitaire gérés, plus de 150 ventes conclues en moins de 3 mois, un gros compte sauvé et toujours client un an après, et un taux de conversion passé de 2 % à 5 %.
+Gérer tout le parcours, c'est ce qui m'a permis d'obtenir des résultats à chaque étape : plus de 50 000 $ de budget publicitaire gérés, plus de 250 ventes conclues en 4 mois, un gros compte sauvé et toujours client un an après, et un taux de conversion passé de 2 % à 5 %.
 
 Chacun de ces résultats vient de la même idée. Quand une seule personne voit tout le parcours, chaque étape est construite pour la suivante.
 

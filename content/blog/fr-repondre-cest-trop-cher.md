@@ -46,4 +46,4 @@ Une remise peut se justifier pour un engagement plus long, comme un abonnement a
 
 ---
 
-*J'ai conclu plus de 150 ventes SaaS en moins de 3 mois. [Voyez comment](/fr/work/egrow-growth/).*
+*J'ai conclu plus de 250 ventes SaaS en 4 mois. [Voyez comment](/fr/work/egrow-growth/).*

@@ -48,4 +48,4 @@ Onboarding is not training. It is the moment the client decides whether they mad
 
 ---
 
-*At eGrow, every new client had a setup meeting so the platform worked from day one. [See how that supported 150+ sales](/work/egrow-growth/).*
+*At eGrow, every new client had a setup meeting so the platform worked from day one. [See how that supported 250+ sales](/work/egrow-growth/).*

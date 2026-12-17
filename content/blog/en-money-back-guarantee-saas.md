@@ -15,7 +15,7 @@ related: /work/egrow-growth/
 
 Most hesitation in a sale is not about the product. It is about the fear of paying for something that will not work. A guarantee takes that fear away. Allan Dib calls this risk reversal in The 1-Page Marketing Plan: the seller carries the risk instead of the buyer.
 
-At eGrow, a 7-day money-back guarantee was one of the reasons I closed more than 150 sales in under 3 months.
+At eGrow, a 7-day money-back guarantee was one of the reasons I closed more than 250 sales in 4 months.
 
 ## Why it works
 
@@ -39,4 +39,4 @@ A guarantee forces honesty. You cannot over-promise when you will pay for it a w
 
 ---
 
-*[See how a guarantee and a setup meeting supported 150+ sales](/work/egrow-growth/).*
+*[See how a guarantee and a setup meeting supported 250+ sales](/work/egrow-growth/).*

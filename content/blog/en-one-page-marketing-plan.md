@@ -33,7 +33,7 @@ Most businesses only think about one or two squares, usually the ads. The value 
 
 **5. Lead nurturing.** Most leads are not ready on day one, and most businesses give up on them too early. The agency's 27-step WhatsApp flow confirms each lead's details, books the meeting, sends reminders at fixed times, and follows up when someone does not reply within 2 hours.
 
-**6. Sales conversion.** Dib calls it risk reversal: take the fear of buying off the customer. At eGrow, a 7-day money-back guarantee did exactly that, and I closed more than 150 sales in under 3 months.
+**6. Sales conversion.** Dib calls it risk reversal: take the fear of buying off the customer. At eGrow, a 7-day money-back guarantee did exactly that, and I closed more than 250 sales in 4 months.
 
 ## After: turning customers into fans
 

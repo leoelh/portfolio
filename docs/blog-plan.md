@@ -153,7 +153,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 145. [ ] How to turn inbound interest into booked calls
 146. [ ] Sales scripts: useful guide or trap?
 147. [ ] How to stay organised with dozens of leads
-148. [ ] What I learned closing 150+ sales in three months
+148. [ ] What I learned closing 250+ sales in four months
 149. [ ] The difference between selling and helping someone buy
 150. [ ] How to sell what the product really does
 

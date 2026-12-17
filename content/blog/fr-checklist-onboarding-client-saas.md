@@ -48,4 +48,4 @@ L'onboarding n'est pas une formation. C'est le moment où le client décide s'il
 
 ---
 
-*Chez eGrow, chaque nouveau client avait une réunion de mise en place pour que la plateforme fonctionne dès le premier jour. [Voyez comment cela a soutenu plus de 150 ventes](/fr/work/egrow-growth/).*
+*Chez eGrow, chaque nouveau client avait une réunion de mise en place pour que la plateforme fonctionne dès le premier jour. [Voyez comment cela a soutenu plus de 250 ventes](/fr/work/egrow-growth/).*

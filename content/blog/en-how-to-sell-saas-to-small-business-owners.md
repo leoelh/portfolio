@@ -45,4 +45,4 @@ Short messages, clear next steps, quick answers. A small business owner who has 
 
 ---
 
-*[See how these principles led to 150+ sales in under 3 months](/work/egrow-growth/).*
+*[See how these principles led to 250+ sales in 4 months](/work/egrow-growth/).*
