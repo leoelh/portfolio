@@ -14,7 +14,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 10. [x] What a customer health score is, and how to build a simple one
 11. [ ] Leading vs lagging indicators in customer success
 12. [x] How to segment a book of 100+ accounts
-13. [ ] High touch, low touch and tech touch: choosing the right model
+13. [x] High touch, low touch and tech touch: choosing the right model
 14. [ ] How to prioritise your accounts when everything feels urgent
 15. [x] How to run a quarterly business review that clients value
 16. [ ] What to put in a QBR deck, slide by slide
@@ -27,7 +27,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 23. [ ] A clean handover from sales to customer success
 24. [ ] What sales should tell customer success after closing a deal
 25. [ ] How to measure customer success when you have no data team
-26. [ ] Net revenue retention explained simply
+26. [x] Net revenue retention explained simply
 27. [ ] Gross vs net churn: what each number tells you
 28. [ ] Why adoption matters more than logins
 29. [ ] How to run a product adoption campaign for existing clients
@@ -38,8 +38,8 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 34. [ ] How to build trust with a new client quickly
 35. [ ] How to find and keep a champion inside the client's team
 36. [ ] What to do when your champion leaves the company
-37. [ ] How to communicate an outage to clients
-38. [ ] How to communicate a price increase without losing clients
+37. [x] How to communicate an outage to clients
+38. [x] How to communicate a price increase without losing clients
 39. [ ] How to communicate a product change clients will not like
 40. [ ] Customer success in a small startup: doing it without a team
 41. [ ] The skills a customer success manager needs in 2027
@@ -67,7 +67,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 61. [ ] How support speed affects retention
 62. [ ] Priority support: explain it before it causes churn
 63. [ ] How to handle an angry client on WhatsApp
-64. [ ] De-escalation techniques that work with clients
+64. [x] De-escalation techniques that work with clients
 65. [ ] How to apologise to a client the right way
 66. [ ] How to win back a client who already left
 67. [x] Renewal conversations: when to start and what to say
@@ -112,8 +112,8 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 104. [x] Discovery calls: what to ask before you pitch
 105. [ ] How to run a sales demo that focuses on the client's problem
 106. [x] How to handle "it's too expensive"
-107. [ ] How to handle "I need to think about it"
-108. [ ] How to handle "we already use another tool"
+107. [x] How to handle "I need to think about it"
+108. [x] How to handle "we already use another tool"
 109. [ ] Risk reversal: why guarantees help you close
 110. [x] Money-back guarantees for SaaS: how to set one up safely
 111. [ ] Selling on WhatsApp: a practical guide
@@ -129,10 +129,10 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 121. [ ] How to sell to e-commerce stores
 122. [ ] How to sell to real estate agencies
 123. [ ] How to sell to service providers
-124. [ ] Upselling without annoying the client
+124. [x] Upselling without annoying the client
 125. [ ] Cross-selling in SaaS: when the timing is right
 126. [ ] Why customer success is the best sales team
-127. [ ] Referrals: how to ask happy clients for introductions
+127. [x] Referrals: how to ask happy clients for introductions
 128. [ ] How to build a simple sales pipeline in a CRM
 129. [ ] Pipeline stages for a small SaaS company
 130. [ ] How to forecast sales without a big team
@@ -178,7 +178,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 168. [ ] How to grow a WhatsApp opt-in list
 169. [ ] WhatsApp customer support: setting up shared inboxes
 170. [ ] WhatsApp chatbots: when they help and when they hurt
-171. [ ] Mapping a customer journey before automating it
+171. [x] Mapping a customer journey before automating it
 172. [ ] How to design an automation flow step by step
 173. [ ] Testing automations before going live
 174. [ ] Common automation mistakes and how to avoid them
