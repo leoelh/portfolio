@@ -522,6 +522,15 @@ main {
   .btn--ink:hover { color: var(--ink-text); }
 }
 
+/* A small icon in front of a button label (LinkedIn in the contact band) */
+.btn__icon {
+  flex-shrink: 0;
+  width: 1.125em;
+  height: 1.125em;
+  margin-right: var(--space-2);
+  fill: currentColor;
+}
+
 .btn-row {
   display: flex;
   flex-wrap: wrap;
