@@ -13,7 +13,7 @@ related: /fr/work/egrow-growth/
 
 # Comment j'ai conclu plus de 250 ventes SaaS en 4 mois
 
-Chez SafeApps (eGrow), une plateforme SaaS B2B construite sur l'API WhatsApp, j'ai conclu plus de 250 ventes en 4 mois. Ces nouvelles ventes ont porté l'essentiel d'une croissance de 30 % du chiffre d'affaires de l'entreprise sur ces 4 mois.
+Chez SafeApps (eGrow), une plateforme SaaS B2B construite sur l'API WhatsApp, j'ai conclu plus de 250 ventes en 4 mois. Ces nouvelles ventes ont porté l'essentiel d'une croissance de 30 % du chiffre d'affaires de l'entreprise sur ces 4 mois, et elles ont été la principale raison pour laquelle l'entreprise a atteint son objectif annuel de chiffre d'affaires avec un mois d'avance.
 
 Le produit permet à une entreprise de gérer ses opérations depuis un seul endroit, sur WhatsApp, avec des intégrations Shopify et des sociétés de livraison. Les abonnements vont de 59 $ à 199 $ par mois. Ceux qui ont le plus acheté étaient des boutiques e-commerce, des entreprises immobilières et des prestataires de services.
 

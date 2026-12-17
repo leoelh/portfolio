@@ -3,7 +3,7 @@ title: "How I closed 250+ SaaS sales in 4 months"
 slug: close-150-saas-sales
 lang: en
 translation: fr/blog/conclure-150-ventes-saas
-description: "250+ B2B SaaS sales in 4 months, through WhatsApp, Instagram and calls, with a 7-day money-back guarantee and a setup meeting. What worked and why."
+description: "250+ B2B SaaS sales in 4 months, 30% revenue growth and a yearly target hit a month early, through WhatsApp, Instagram and calls, with a 7-day money-back guarantee and a setup meeting. What worked and why."
 date: 2026-12-16
 order: 2
 author: Mohamed Elhayyany
@@ -13,7 +13,7 @@ related: /work/egrow-growth/
 
 # How I closed 250+ SaaS sales in 4 months
 
-At SafeApps (eGrow), a B2B SaaS platform built on the WhatsApp API, I closed more than 250 sales in 4 months. Those new sales drove most of a 30% company revenue growth over the same 4 months.
+At SafeApps (eGrow), a B2B SaaS platform built on the WhatsApp API, I closed more than 250 sales in 4 months. Those new sales drove most of a 30% company revenue growth over the same 4 months, and they were the main reason the company hit its yearly revenue target a month early.
 
 The product lets a business run its operations from one place, on WhatsApp, with Shopify and delivery-company integrations. Plans run from $59 to $199 a month. The people who bought most were e-commerce stores, real estate businesses and service providers.
 
