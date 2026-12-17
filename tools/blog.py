@@ -208,13 +208,13 @@ def page(p):
     print("wrote", p["path"])
 
 
-def card(p, h):
+def card(p, h, desc=True):
+    # The home page cards are title and date only; the blog indexes keep the description.
     return "\n".join([
         '        <li class="card card--link post-card">',
         f'          <time datetime="{p["date"]}">{fmt_date(p["date"], p["lang"])}</time>',
-        f'          <{h}><a class="card__stretch" href="{p["path"]}">{ent(p["title"])}</a></{h}>',
-        f'          <p>{ent(p["description"])}</p>',
-        '        </li>'])
+        f'          <{h}><a class="card__stretch" href="{p["path"]}">{ent(p["title"])}</a></{h}>']
+        + ([f'          <p>{ent(p["description"])}</p>'] if desc else []) + ['        </li>'])
 
 
 def index_page(lang, posts):
@@ -250,7 +250,7 @@ def home_cards(lang, posts):
     ui = UI[lang]
     path = f"{ROOT}{ui['pre']}/index.html"
     s = open(path, encoding="utf-8").read()
-    new = '      <ul class="grid grid--3">\n' + "\n".join(card(p, "h3") for p in posts[:3]) + '\n      </ul>\n    </section>'
+    new = '      <ul class="grid grid--3">\n' + "\n".join(card(p, "h3", desc=False) for p in posts[:3]) + '\n      </ul>\n    </section>'
     s, n = re.subn(r'(aria-labelledby="blog-h">.*?</div>\n)      <ul class="grid[^"]*">.*?</ul>\n    </section>',
                    lambda m: m.group(1) + new, s, flags=re.S)
     assert n == 1
