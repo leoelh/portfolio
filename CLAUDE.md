@@ -34,8 +34,8 @@ When compacting, keep only: current task, decisions made, files changed, and ope
 - Plain HTML, CSS, and vanilla JavaScript only. No frameworks, no npm, no build.
 - No CDN links except Google Fonts. Inter Tight and JetBrains Mono on every
   page. **Caveat (600, 700) is used ONLY for the handwritten captions and
-  sticky-note lines in the home hero, and for the two photo captions on
-  the About page.** Only the home and about pages (EN and FR) load it.
+  sticky-note lines in the home hero, the small labels on the home
+  playbook notes, and the two photo captions on the About page.** Only the home and about pages (EN and FR) load it.
   The home pages load Caveat 600 and 700, together with Inter Tight 900
   for the note numbers; the about pages load Caveat 700 only.
 - One shared stylesheet, `css/site.css`, and one small script, `js/site.js`.
@@ -54,8 +54,8 @@ When compacting, keep only: current task, decisions made, files changed, and ope
     screen fade in and rise 16px as they enter, cards in a row 80ms
     apart. Content already on screen is never hidden. Without JS,
     everything simply shows.
-  - **Count-up:** figures marked `data-count` (home numbers and hero
-    notes, case study results, EN and FR) count up once from zero when
+  - **Count-up:** figures marked `data-count` (home numbers, hero
+    and playbook notes, case study glance cards and results, EN and FR) count up once from zero when
     they appear. The final figure keeps its space, so nothing shifts,
     and screen readers hear only the final value.
   - **Home hero:** the entrance (polaroids and notes pop in, dotted
@@ -63,6 +63,9 @@ When compacting, keep only: current task, decisions made, files changed, and ope
     pixels on slow loops, the board follows the mouse by a few pixels
     (wide screens with a mouse only), and a note lifts and straightens
     on hover.
+  - **Home playbook:** five sticky notes on grid paper land one after
+    another (80ms apart) as they scroll in, and lift and straighten on
+    hover like the hero notes. They do not float.
   - **Hover:** buttons and link cards lift with a soft shadow, link
     cards also grow 2%; nav links get a coral underline that draws in.
   - **Footprint trail (home only):** shoe prints walk from the hero
@@ -264,8 +267,9 @@ declared once.
 `#E4E1D8` in light, `rgba(255, 255, 255, 0.05)` in dark. Everything ON
 the board is FIXED and keeps its colour in dark mode: `--polaroid`,
 `--polaroid-ink`, `--note-ink` (#17191C), `--note-coral`,
-`--note-yellow`, `--note-white`, `--note-blue`, `--tape-coral`,
-`--tape-grey`. The dotted lines use `--text`.
+`--note-yellow`, `--note-white`, `--note-blue`, `--note-peach`
+(#FFD3C9, playbook only), `--tape-coral`, `--tape-grey`. The home
+playbook notes use the same FIXED tokens. The dotted lines use `--text`.
 
 **The contact band** uses `--ink-bg`: charcoal (`--text`) in light, and
 `--surface-tint` (deep coral brown) in dark, with light text on both. Contrast is measured, not assumed: 4.5:1 for text, 3:1

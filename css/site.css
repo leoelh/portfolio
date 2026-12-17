@@ -51,6 +51,7 @@
   --note-yellow: #FFF6B8;
   --note-white: #FFFFFF;
   --note-blue: #DDE7F3;
+  --note-peach: #FFD3C9;
   --tape-coral: rgba(255, 75, 50, 0.55);
   --tape-grey: rgba(160, 162, 160, 0.55);
   --paper-shadow: 0 1px 2px rgba(23, 25, 28, 0.1), 0 8px 20px rgba(23, 25, 28, 0.12);
@@ -59,7 +60,7 @@
   /* Type */
   --font-sans: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
-  --font-hand: "Caveat", "Segoe Print", cursive;  /* hero captions and notes only */
+  --font-hand: "Caveat", "Segoe Print", cursive;  /* hero and playbook notes, About captions */
   --fs-xs: 0.8125rem;
   --fs-sm: 0.9375rem;
   --fs-base: 1.0625rem;
@@ -1139,8 +1140,7 @@ main > .hero {
 /* Track: round icons joined by a dotted line. A column on a phone with
    the line running down, a row from 48rem with the line running across.
    Each step draws its own piece of line to the next one, so a step that
-   opens never breaks the line. Used by the home playbook and the case
-   study diagrams. */
+   opens never breaks the line. Used by the case study diagrams. */
 .track {
   --dot: 3rem;
   --track-gap: var(--space-4);
@@ -1244,99 +1244,146 @@ main > .hero {
   .track__name:last-child { grid-row: auto; }
 }
 
-/* Playbook: each step is a <details>, so a tap, a click or the keyboard
-   (Enter or Space) opens its one-line detail; one open at a time. On a
-   phone the detail opens in place under the step; from 48rem it is a
-   small card under the step, and a mouse hover shows it too. */
-.track--play {
-  --dot: 3.5rem;
-}
-
-.pb > summary {
+/* Playbook: five sticky notes pinned on grid paper, like the hero board.
+   The notes keep their colours in dark mode (FIXED tokens). Two columns
+   on a phone with the last note centred, 3 + 2 from 40rem, one row from
+   64rem. They land one after another as they scroll in (site.js reveal),
+   and a note lifts and straightens on hover, like the hero notes. */
+.pnotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6) var(--space-3);
+  margin: 0;
+  padding: var(--space-7) var(--space-4) var(--space-6);
   list-style: none;
-  cursor: pointer;
-  border-radius: var(--radius-sm);
-}
-
-.pb > summary::-webkit-details-marker {
-  display: none;
-}
-
-.pb .track__name::after {
-  content: "+";
-  display: inline-block;
-  margin-left: 0.35em;
-  color: var(--accent-text);
-  font: 500 var(--fs-base) / 1 var(--font-mono);
-  transition: transform var(--dur-fast) ease;
-}
-
-.pb[open] .track__name::after {
-  transform: rotate(45deg);
-}
-
-.pb__detail {
-  margin: var(--space-3) 0 0 calc(var(--dot) + var(--space-4));
-  padding: var(--space-4);
   border: var(--border-width) solid var(--border);
   border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--body);
-  font-size: var(--fs-sm);
-  line-height: 1.5;
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
 }
 
-.pb__detail p {
+.pnote {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-3) var(--space-4);
+  border-radius: 2px;
+  background: var(--note-bg);
+  color: var(--note-ink);
+  box-shadow: var(--paper-shadow);
+  rotate: var(--r, 0deg);
+  transition: translate var(--dur-lift) var(--ease), rotate var(--dur-lift) var(--ease), scale var(--dur-lift) var(--ease);
+}
+
+.pnote:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - var(--space-3) / 2);
+}
+
+.pnote--yellow { --note-bg: var(--note-yellow); --r: -1.5deg; --tr: -3deg; }
+.pnote--white { --note-bg: var(--note-white); --r: 1deg; --tr: 2deg; }
+.pnote--coral { --note-bg: var(--note-coral); --r: -2deg; --tr: -2deg; }
+.pnote--blue { --note-bg: var(--note-blue); --r: 1.5deg; --tr: 3deg; }
+.pnote--peach { --note-bg: var(--note-peach); --r: -0.5deg; --tr: -2deg; }
+
+.pnote__tape {
+  position: absolute;
+  top: -11px;
+  left: 50%;
+  width: 46%;
+  height: 22px;
+  translate: -50% 0;
+  rotate: var(--tr, 0deg);
+  pointer-events: none;
+}
+
+.pnote__tape--coral { background: var(--tape-coral); }
+.pnote__tape--grey { background: var(--tape-grey); }
+
+.pnote__num {
+  font: 500 var(--fs-xs) / 1.3 var(--font-mono);
+  letter-spacing: 0.06em;
+}
+
+.pnote__step {
+  margin: var(--space-1) 0 var(--space-3);
+  color: inherit;
+  font-size: var(--fs-base);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+}
+
+.pnote__fig {
   margin: 0;
 }
 
-.pb__detail .pb__skill {
-  margin-bottom: var(--space-1);
-  color: var(--accent-text);
-  font: 500 var(--fs-xs) / 1.4 var(--font-mono);
-  letter-spacing: 0.04em;
+.pnote__figure {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
-.pb[open] .pb__detail {
-  animation: pb-in 200ms var(--ease) both;
+.pnote__label {
+  display: block;
+  margin-top: var(--space-1);
+  font: 600 1.125rem / 1.15 var(--font-hand);
 }
 
-@keyframes pb-in {
-  from { opacity: 0; transform: translateY(-4px); }
+.pnote__line {
+  margin: var(--space-3) 0 0;
+  font-size: var(--fs-xs);
+  line-height: 1.4;
 }
 
-@media (min-width: 48rem) {
-  .pb__detail {
-    position: absolute;
-    z-index: 5;
-    top: calc(100% + var(--space-3));
-    left: 50%;
-    translate: -50% 0;
-    width: 17rem;
-    margin: 0;
-    box-shadow: var(--paper-shadow);
+/* Landing: the notes drop in a little smaller and settle, 80ms apart */
+.pnote.rv {
+  scale: 0.94;
+}
+
+.pnote.rv-in {
+  transition:
+    opacity 600ms var(--ease) calc(var(--i, 0) * 80ms),
+    transform 600ms var(--ease) calc(var(--i, 0) * 80ms),
+    scale 600ms var(--ease) calc(var(--i, 0) * 80ms);
+}
+
+@media (hover: hover) {
+  .pnote:hover {
+    z-index: 2;
+    translate: 0 -6px;
+    rotate: 0deg;
+    scale: 1.04;
+  }
+}
+
+@media (min-width: 40rem) {
+  .pnotes {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: var(--space-7) var(--space-5);
+    padding: var(--space-7) var(--space-6) var(--space-6);
   }
 
-  /* Keeps the hover alive while the mouse crosses the gap to the card */
-  .pb__detail::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: 100%;
-    height: var(--space-3);
-  }
-
-  .track__step:first-child .pb__detail { left: 0; translate: none; }
-  .track__step:last-child .pb__detail { left: auto; right: 0; translate: none; }
+  .pnote,
+  .pnote:last-child { grid-column: span 2; justify-self: stretch; width: auto; }
+  .pnote:nth-child(4) { grid-column: 2 / span 2; }
 }
 
-@media (hover: hover) and (min-width: 48rem) {
-  .pb:hover::details-content { content-visibility: visible; }
-}
+@media (min-width: 64rem) {
+  .pnotes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
-@media (hover: hover) and (min-width: 48rem) {
-  .pb:hover .pb__detail { animation: pb-in 200ms var(--ease) both; }
+  .pnote,
+  .pnote:nth-child(4),
+  .pnote:last-child { grid-column: auto; }
+
+  .pnote__figure { font-size: clamp(1.75rem, 0.9rem + 1.3vw, 2.25rem); }
 }
 
 /* About */
