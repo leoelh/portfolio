@@ -93,6 +93,34 @@ Fonts itself. The fetch uses an old Android user agent deliberately, which
 is what makes the API return plain TTF; a modern one returns woff2 and an
 MSIE one returns eot, and WPF reads neither.
 
+## Publishing a new batch of blog posts
+
+The blog pages are generated from `content/blog/*.md` (front matter:
+title, slug, lang, translation, description, date, order, author, tags,
+related). Run everything from the repo root, on the batch branch:
+
+1. `python tools/blog.py .` builds every post page, both blog indexes
+   (sorted by `order`) and the three home page cards (orders 1 to 3).
+   Rebuilding the posts that already exist changes nothing in them.
+   It stops with an error if a post's H1 does not match its title, if a
+   twin is missing or if the orders are not 1 to N with no gap.
+2. `python tools/new_cards.py <folder outside the repo>\cards.json`
+   lists the pages that have no share card yet and writes the manifest.
+3. `powershell -ExecutionPolicy Bypass -File tools\build-og-image.ps1
+   -Manifest <...>\cards.json -OutDir <folder outside the repo>`, look
+   at the longest titles, then copy the JPGs into `assets/og/` (with
+   bash `cp`, never with PowerShell).
+4. `python tools/sitemap_add.py YYYY-MM-DD` adds the new posts to
+   `sitemap.xml` with their hreflang links, dated that day, and moves
+   `/blog/` and `/fr/blog/` to the same date.
+5. `python tools/checks.py` checks every page: one h1, no dashes, no
+   mojibake, no BOM, JSON-LD, internal links, no empty meta tag,
+   canonical, og:url and hreflang against the sitemap, twins, and each
+   share card (1200x630, under 300 KB). It must say ALL CHECKS PASSED.
+
+`tools/seo_pages.py` holds the helpers the others share (the page list,
+each page's card URL and alt text).
+
 **`tools/` is build tooling and must not be deployed.** The three files at
 the root rule is about the SITE; this is beside it, like `_baseline-*`.
 `assets/og-image.jpg` is the only thing from this step that ships.
