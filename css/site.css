@@ -1136,83 +1136,207 @@ main > .hero {
 }
 
 /* Playbook: five stages */
-.playbook {
+/* Track: round icons joined by a dotted line. A column on a phone with
+   the line running down, a row from 48rem with the line running across.
+   Each step draws its own piece of line to the next one, so a step that
+   opens never breaks the line. Used by the home playbook and the case
+   study diagrams. */
+.track {
+  --dot: 3rem;
+  --track-gap: var(--space-4);
+  display: grid;
+  gap: var(--track-gap);
   margin: 0;
   padding: 0;
   list-style: none;
-  border-bottom: var(--border-width) solid var(--border);
 }
 
-.playbook__row {
+.track__step {
+  position: relative;
+}
+
+.track__step:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--dot) / 2 - 1px);
+  top: calc(var(--dot) / 2);
+  bottom: calc(-1 * (var(--track-gap) + var(--dot) / 2));
+  border-left: 2px dotted var(--muted);
+}
+
+.track__head {
   display: grid;
-  gap: var(--space-4);
-  padding-block: var(--space-6);
-  border-top: var(--border-width) solid var(--border);
+  grid-template-columns: var(--dot) minmax(0, 1fr);
+  column-gap: var(--space-4);
+  align-items: center;
 }
 
-.playbook__stage {
-  display: flex;
-  align-items: baseline;
-  gap: var(--space-3);
-  margin: 0;
-  font-size: var(--fs-xl);
+.track__dot {
+  grid-row: span 2;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--dot);
+  height: var(--dot);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text);
 }
 
-.playbook__num {
+.track__dot svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.track__name {
+  align-self: end;
+  color: var(--text);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+}
+
+.track__name:last-child {
+  grid-row: span 2;
+  align-self: center;
+}
+
+.track__sub {
+  align-self: start;
+  color: var(--muted);
+  font: 500 var(--fs-xs) / 1.5 var(--font-mono);
+}
+
+.track__step--hot .track__dot {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+.track__step--hot .track__name {
   color: var(--accent-text);
-  font: 500 var(--fs-sm) / 1 var(--font-mono);
 }
 
-.playbook__text {
+@media (min-width: 48rem) {
+  .track {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+
+  .track__step:not(:last-child)::before {
+    left: 50%;
+    right: calc(-50% - var(--track-gap));
+    top: calc(var(--dot) / 2 - 1px);
+    bottom: auto;
+    border-left: 0;
+    border-top: 2px dotted var(--muted);
+  }
+
+  .track__head {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: var(--space-2);
+    text-align: center;
+  }
+
+  .track__dot,
+  .track__name:last-child { grid-row: auto; }
+}
+
+/* Playbook: each step is a <details>, so a tap, a click or the keyboard
+   (Enter or Space) opens its one-line detail; one open at a time. On a
+   phone the detail opens in place under the step; from 48rem it is a
+   small card under the step, and a mouse hover shows it too. */
+.track--play {
+  --dot: 3.5rem;
+}
+
+.pb > summary {
+  list-style: none;
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+}
+
+.pb > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pb .track__name::after {
+  content: "+";
+  display: inline-block;
+  margin-left: 0.35em;
+  color: var(--accent-text);
+  font: 500 var(--fs-base) / 1 var(--font-mono);
+  transition: transform var(--dur-fast) ease;
+}
+
+.pb[open] .track__name::after {
+  transform: rotate(45deg);
+}
+
+.pb__detail {
+  margin: var(--space-3) 0 0 calc(var(--dot) + var(--space-4));
+  padding: var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--body);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+}
+
+.pb__detail p {
   margin: 0;
 }
 
-.proof {
-  padding: var(--space-4);
-  border-radius: var(--radius);
-  background: var(--surface-strong);
-  font-size: var(--fs-sm);
-}
-
-.proof__label {
-  display: block;
+.pb__detail .pb__skill {
   margin-bottom: var(--space-1);
   color: var(--accent-text);
   font: 500 var(--fs-xs) / 1.4 var(--font-mono);
   letter-spacing: 0.04em;
 }
 
-.proof p {
-  margin: 0;
-  color: var(--text);
+.pb[open] .pb__detail {
+  animation: pb-in 200ms var(--ease) both;
 }
 
-@media (min-width: 56rem) {
-  .playbook__row {
-    grid-template-columns: 13rem minmax(0, 1fr) minmax(0, 20rem);
-    gap: var(--space-6);
-    align-items: start;
+@keyframes pb-in {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+
+@media (min-width: 48rem) {
+  .pb__detail {
+    position: absolute;
+    z-index: 5;
+    top: calc(100% + var(--space-3));
+    left: 50%;
+    translate: -50% 0;
+    width: 17rem;
+    margin: 0;
+    box-shadow: var(--paper-shadow);
   }
+
+  /* Keeps the hover alive while the mouse crosses the gap to the card */
+  .pb__detail::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 100%;
+    height: var(--space-3);
+  }
+
+  .track__step:first-child .pb__detail { left: 0; translate: none; }
+  .track__step:last-child .pb__detail { left: auto; right: 0; translate: none; }
 }
 
-/* Tactics: small cards with a coral bar */
-.tactic::before {
-  content: "";
-  display: block;
-  width: 2rem;
-  height: 3px;
-  margin-bottom: var(--space-4);
-  border-radius: 2px;
-  background: var(--accent);
+@media (hover: hover) and (min-width: 48rem) {
+  .pb:hover::details-content { content-visibility: visible; }
 }
 
-.tactic h3 {
-  font-size: var(--fs-base);
-  margin-bottom: var(--space-2);
-}
-
-.tactic p {
-  font-size: var(--fs-sm);
+@media (hover: hover) and (min-width: 48rem) {
+  .pb:hover .pb__detail { animation: pb-in 200ms var(--ease) both; }
 }
 
 /* About */
@@ -1319,6 +1443,135 @@ main > .hero {
 
   .timeline__org { text-align: right; }
   .timeline__desc { grid-column: 2 / -1; }
+}
+
+/* Experience on the home page: a column of dots on a dotted line on a
+   phone, a row with the line running across from 56rem. Each item draws
+   the piece of line to the next one; the newest role has a full dot. */
+.timeline--h {
+  display: grid;
+  gap: var(--space-5);
+  padding-left: var(--space-6);
+  border-bottom: 0;
+}
+
+.timeline--h li {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2px;
+  padding: 0;
+  border-top: 0;
+}
+
+.timeline--h li::before,
+.timeline--v li::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.timeline--h li:first-child::before,
+.timeline--v li:first-child::before {
+  background: var(--accent);
+}
+
+.timeline--h li::before {
+  left: calc(-1 * var(--space-6));
+  top: 0.25rem;
+}
+
+.timeline--h li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(5px - var(--space-6));
+  top: 0.5rem;
+  bottom: calc(-1 * var(--space-5) - 0.5rem);
+  border-left: 2px dotted var(--muted);
+}
+
+.timeline--h .timeline__org {
+  text-align: left;
+}
+
+@media (min-width: 56rem) {
+  .timeline--h {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    padding: var(--space-6) 0 0;
+  }
+
+  .timeline--h li::before {
+    left: 0;
+    top: calc(-1 * var(--space-6));
+  }
+
+  .timeline--h li:not(:last-child)::after {
+    left: 6px;
+    right: calc(-1 * var(--space-5));
+    top: calc(5px - var(--space-6));
+    bottom: auto;
+    border-left: 0;
+    border-top: 2px dotted var(--muted);
+  }
+}
+
+/* Experience on the About page: a vertical timeline, the dates on the
+   left, a dot on a dotted line, then the role and where. */
+.timeline--v {
+  --tl-date: 5.75rem;
+  border-bottom: 0;
+}
+
+.timeline--v li {
+  display: block;
+  position: relative;
+  padding: 0 0 var(--space-5) calc(var(--tl-date) + 2.25rem);
+  border-top: 0;
+}
+
+.timeline--v .timeline__dates {
+  position: absolute;
+  left: 0;
+  top: 0.15rem;
+  width: var(--tl-date);
+}
+
+.timeline--v li::before {
+  left: calc(var(--tl-date) + 0.75rem);
+  top: 0.35rem;
+}
+
+.timeline--v li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--tl-date) + 0.75rem + 5px);
+  top: 0.6rem;
+  bottom: -0.5rem;
+  border-left: 2px dotted var(--muted);
+}
+
+.timeline--v .timeline__role,
+.timeline--v .timeline__org {
+  display: inline;
+}
+
+.timeline--v .timeline__org::before {
+  content: ", ";
+}
+
+.timeline--v .timeline__desc {
+  display: block;
+  margin-top: var(--space-1);
+  color: var(--muted);
+}
+
+@media (min-width: 48rem) {
+  .timeline--v { --tl-date: 9rem; }
 }
 
 /* People */
@@ -1778,6 +2031,469 @@ main.page {
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
+}
+
+/* At a glance: Problem, What I did, Result, right under the title. The
+   result card carries the big figure and a coral border. */
+.glance {
+  margin: var(--space-6) 0;
+}
+
+.glance__card > p {
+  margin: 0;
+  color: var(--text);
+  line-height: var(--lh-snug);
+}
+
+.glance__card > .glance__label {
+  margin-bottom: var(--space-2);
+  color: var(--muted);
+  font: 500 var(--fs-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.glance__card--result {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.glance__card--result > .glance__label {
+  color: var(--accent-text);
+}
+
+.glance__card > .glance__figure {
+  margin-bottom: var(--space-2);
+  font-size: clamp(2.25rem, 1.75rem + 1.6vw, 3rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* Case study diagram: a panel of grid paper, like the home hero board,
+   with sticky-note colours, dotted lines and coral for what matters.
+   The notes keep their colours in dark mode, the rest follows the theme. */
+.dg {
+  display: grid;
+  gap: var(--space-5);
+  margin: 0 0 var(--space-7);
+  padding: var(--space-5) var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: var(--grid-size) var(--grid-size);
+}
+
+@media (min-width: 48rem) {
+  .dg { padding: var(--space-6); }
+}
+
+.dg__tag {
+  margin: 0;
+  color: var(--muted);
+  font: 500 var(--fs-xs) / 1.4 var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.dg__tag--hot {
+  color: var(--accent-text);
+}
+
+.dg__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.dg__note {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+/* A coral sticky note with a short label */
+.note-chip {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  background: var(--note-coral);
+  color: var(--note-ink);
+  font: 600 var(--fs-sm) / 1.2 var(--font-mono);
+  box-shadow: var(--paper-shadow);
+  rotate: -2deg;
+}
+
+/* Sticky notes with an icon: a row each on a phone, side by side from 40rem */
+.note-cards {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.note-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border-radius: 2px;
+  background: var(--note-bg, var(--note-white));
+  color: var(--note-ink);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: var(--lh-snug);
+  box-shadow: var(--paper-shadow);
+  rotate: var(--r, 0deg);
+}
+
+.note-card--yellow { --note-bg: var(--note-yellow); --r: -1deg; }
+.note-card--blue { --note-bg: var(--note-blue); --r: 1deg; }
+.note-card--white { --note-bg: var(--note-white); --r: -0.5deg; }
+
+.note-card__icon {
+  flex-shrink: 0;
+  display: block;
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.note-card__icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 40rem) {
+  .note-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+}
+
+/* Pills: grey by default, coral when they count, coral outline for a channel */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface-steel);
+  color: var(--body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.chip--hot {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+.chip--line {
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.chip__flag {
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-pill);
+  background: var(--accent-on);
+  color: var(--note-white);
+  font: 500 var(--fs-xs) / 1.3 var(--font-mono);
+}
+
+/* Before and after (account save): two priority lists, an arrow between */
+.dg__col {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.dg--compare .chips {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.dg__arrow {
+  position: relative;
+  justify-self: center;
+  width: 0;
+  height: 2.25rem;
+  border-left: 2px dotted var(--muted);
+}
+
+.dg__arrow::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  bottom: -1px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted);
+  border-bottom: 2px solid var(--muted);
+  rotate: 45deg;
+}
+
+@media (min-width: 48rem) {
+  .dg--compare {
+    grid-template-columns: minmax(0, 1fr) 4rem minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .dg__arrow {
+    width: 3rem;
+    height: 0;
+    border-left: 0;
+    border-top: 2px dotted var(--muted);
+  }
+
+  .dg__arrow::after {
+    left: auto;
+    right: -1px;
+    bottom: auto;
+    top: -6px;
+    rotate: -45deg;
+  }
+}
+
+/* Two bars (Wel'blane): 2% is drawn at two fifths of 5% */
+.bars {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 3.25rem;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.bar__label {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.bar__track {
+  height: 0.875rem;
+  overflow: hidden;
+  border-radius: var(--radius-pill);
+  background: var(--surface-steel);
+}
+
+.bar__fill {
+  display: block;
+  width: 40%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--muted);
+}
+
+.bar--hot .bar__fill {
+  width: 100%;
+  background: var(--accent);
+}
+
+.bar__value {
+  color: var(--text);
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.bar--hot .bar__value {
+  color: var(--accent-text);
+}
+
+/* The year (eGrow): twelve months, eleven of them coral, the flag where
+   the yearly target was hit, one month before the year ends */
+.year {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.year__flag {
+  position: relative;
+  justify-self: end;
+  margin: 0 calc(100% / 12) 0 0;
+  padding: var(--space-1) var(--space-2);
+  background: var(--note-coral);
+  color: var(--note-ink);
+  font: 600 var(--fs-xs) / 1.3 var(--font-mono);
+  box-shadow: var(--paper-shadow);
+}
+
+.year__flag::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: 100%;
+  height: var(--space-2);
+  border-right: 2px solid var(--accent);
+}
+
+.year__months {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.year__months li {
+  height: 1.5rem;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.year__months li:last-child {
+  border: 2px dotted var(--muted);
+  background: transparent;
+}
+
+.year__early {
+  margin: 0;
+  color: var(--accent-text);
+  font: 500 var(--fs-xs) / 1.4 var(--font-mono);
+  text-align: right;
+}
+
+/* Engines into channels (Postry): notes on the left, the brand in the
+   middle, the order channels on the right, joined by dotted lines. The
+   lines start and end behind the notes, so they meet whatever the width. */
+.hub__tags,
+.hub {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 3.5rem minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.hub__tags .dg__tag:last-child {
+  grid-column: 3;
+}
+
+.hub {
+  position: relative;
+  align-items: stretch;
+}
+
+.hub__lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2;
+  stroke-dasharray: 0 6;
+  stroke-linecap: round;
+}
+
+.hub__lines path {
+  vector-effect: non-scaling-stroke;
+}
+
+.hub__col {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hub__col .note-card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--fs-xs);
+}
+
+.hub__col--out {
+  justify-items: start;
+  align-items: center;
+}
+
+.hub__col--out .chip {
+  padding-inline: var(--space-3);
+  font-size: var(--fs-xs);
+}
+
+.hub__core {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-self: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-on);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+@media (min-width: 48rem) {
+  .hub__tags,
+  .hub { grid-template-columns: minmax(0, 1fr) 5rem minmax(0, 1fr); gap: var(--space-6); }
+  .hub__tags,
+  .hub { width: 100%; max-width: 42rem; margin-inline: auto; }
+  .hub__core { width: 5rem; height: 5rem; font-size: var(--fs-sm); }
+  .hub__col .note-card { flex-direction: row; align-items: center; font-size: var(--fs-sm); }
+  .hub__col--out .chip { font-size: var(--fs-sm); }
+}
+
+/* The full story: the long sections stay in the page, closed */
+.story {
+  margin-top: var(--space-6);
+}
+
+.story > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.story > summary::-webkit-details-marker {
+  display: none;
+}
+
+.story__toggle::after {
+  content: "+";
+  display: inline-block;
+  margin-left: var(--space-2);
+  color: var(--accent-text);
+  font: 500 var(--fs-lg) / 1 var(--font-mono);
+  transition: transform var(--dur-fast) ease;
+}
+
+.story[open] > .story__toggle {
+  margin-bottom: var(--space-6);
+}
+
+.story[open] > .story__toggle::after {
+  transform: rotate(45deg);
 }
 
 /* Call to action band and the next-case link */
