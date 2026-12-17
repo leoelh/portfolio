@@ -7,22 +7,22 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 3. [x] Customer success vs customer support: the real difference
 4. [x] Customer success vs account management: who owns what
 5. [x] The first 30 days of a new SaaS client: a week by week plan
-6. [ ] How to run a kickoff call that sets the client up to succeed
+6. [x] How to run a kickoff call that sets the client up to succeed
 7. [x] Time to value: why the first win decides retention
-8. [ ] How to define success with a client before they start
+8. [x] How to define success with a client before they start
 9. [ ] How to write a success plan a client will actually read
 10. [x] What a customer health score is, and how to build a simple one
 11. [ ] Leading vs lagging indicators in customer success
-12. [ ] How to segment a book of 100+ accounts
+12. [x] How to segment a book of 100+ accounts
 13. [ ] High touch, low touch and tech touch: choosing the right model
 14. [ ] How to prioritise your accounts when everything feels urgent
 15. [x] How to run a quarterly business review that clients value
 16. [ ] What to put in a QBR deck, slide by slide
 17. [ ] How to handle a client who never shows up to meetings
 18. [ ] How to manage a client with unrealistic expectations
-19. [ ] How to say no to a client without losing them
+19. [x] How to say no to a client without losing them
 20. [ ] How to handle a feature request you cannot deliver
-21. [ ] Turning product feedback into something engineering will act on
+21. [x] Turning product feedback into something engineering will act on
 22. [ ] How to document an account so anyone can take it over
 23. [ ] A clean handover from sales to customer success
 24. [ ] What sales should tell customer success after closing a deal
@@ -109,7 +109,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 101. [x] How to sell SaaS to small business owners
 102. [ ] Warm leads vs cold leads: where to spend your time
 103. [x] How to qualify a lead in five questions
-104. [ ] Discovery calls: what to ask before you pitch
+104. [x] Discovery calls: what to ask before you pitch
 105. [ ] How to run a sales demo that focuses on the client's problem
 106. [x] How to handle "it's too expensive"
 107. [ ] How to handle "I need to think about it"
@@ -119,7 +119,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 111. [ ] Selling on WhatsApp: a practical guide
 112. [ ] Selling on Instagram DMs without being pushy
 113. [ ] Phone sales tips for SaaS
-114. [ ] Follow-up cadence: how many times to follow up
+114. [x] Follow-up cadence: how many times to follow up
 115. [ ] How to write a sales follow-up message that gets a reply
 116. [ ] Consultative selling explained
 117. [ ] How to sell value instead of features
@@ -172,7 +172,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 162. [ ] No-reply follow-ups: timing that works
 163. [ ] Writing WhatsApp messages in Darija for automation
 164. [ ] How to avoid sounding like a robot in automated messages
-165. [ ] WhatsApp and Shopify: connecting orders to messages
+165. [x] WhatsApp and Shopify: connecting orders to messages
 166. [ ] Connecting WhatsApp to a CRM
 167. [ ] WhatsApp broadcasts: rules and best practices
 168. [ ] How to grow a WhatsApp opt-in list
@@ -216,9 +216,9 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 204. [ ] Meta Conversions API explained simply
 205. [ ] Why your Meta ads attribution is wrong
 206. [ ] Pixel vs Conversions API: do you need both?
-207. [ ] Google Ads for small businesses: where to start
+207. [x] Google Ads for small businesses: where to start
 208. [ ] Search ads vs Performance Max
-209. [ ] TikTok ads for small brands
+209. [x] TikTok ads for small brands
 210. [ ] TikTok ads vs Meta ads: which one for your business
 211. [ ] How to split a small ad budget across platforms
 212. [ ] Targeting two audiences: students and parents
