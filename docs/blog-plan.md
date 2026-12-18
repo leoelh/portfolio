@@ -18,20 +18,20 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 14. [ ] How to prioritise your accounts when everything feels urgent
 15. [x] How to run a quarterly business review that clients value
 16. [ ] What to put in a QBR deck, slide by slide
-17. [ ] How to handle a client who never shows up to meetings
-18. [ ] How to manage a client with unrealistic expectations
+17. [x] How to handle a client who never shows up to meetings
+18. [x] How to manage a client with unrealistic expectations
 19. [x] How to say no to a client without losing them
 20. [ ] How to handle a feature request you cannot deliver
 21. [x] Turning product feedback into something engineering will act on
-22. [ ] How to document an account so anyone can take it over
-23. [ ] A clean handover from sales to customer success
+22. [x] How to document an account so anyone can take it over
+23. [x] A clean handover from sales to customer success
 24. [ ] What sales should tell customer success after closing a deal
 25. [ ] How to measure customer success when you have no data team
 26. [x] Net revenue retention explained simply
 27. [ ] Gross vs net churn: what each number tells you
 28. [ ] Why adoption matters more than logins
 29. [ ] How to run a product adoption campaign for existing clients
-30. [ ] How to train clients so they actually remember
+30. [x] How to train clients so they actually remember
 31. [ ] Video tutorials vs live training for SaaS clients
 32. [ ] How to build a simple help center your clients will use
 33. [ ] Proactive vs reactive customer success
@@ -58,7 +58,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 52. [ ] Why most churn is a communication problem, not a product problem
 53. [x] How to run a churn interview
 54. [ ] Questions to ask a client who wants to cancel
-55. [ ] Save offers: when a discount helps and when it hurts
+55. [x] Save offers: when a discount helps and when it hurts
 56. [ ] How to build a churn early warning list in a spreadsheet
 57. [x] Involuntary churn: failed payments and how to reduce them
 58. [ ] How to reduce churn in the first 90 days
@@ -121,7 +121,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 113. [ ] Phone sales tips for SaaS
 114. [x] Follow-up cadence: how many times to follow up
 115. [ ] How to write a sales follow-up message that gets a reply
-116. [ ] Consultative selling explained
+116. [x] Consultative selling explained
 117. [ ] How to sell value instead of features
 118. [ ] The value equation applied to SaaS offers
 119. [ ] How to build an offer clients cannot refuse
@@ -147,7 +147,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 139. [ ] Negotiation basics for SaaS sales
 140. [ ] When to give a discount and when to hold
 141. [ ] How to handle a long sales cycle
-142. [ ] Selling to the decision maker vs the user
+142. [x] Selling to the decision maker vs the user
 143. [ ] Social proof in B2B sales
 144. [ ] Case studies that help you sell
 145. [ ] How to turn inbound interest into booked calls
@@ -183,7 +183,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 173. [ ] Testing automations before going live
 174. [ ] Common automation mistakes and how to avoid them
 175. [ ] Zapier for small businesses: first automations to build
-176. [ ] Webhooks explained for non-developers
+176. [x] Webhooks explained for non-developers
 177. [ ] APIs explained for customer success teams
 178. [ ] Transactional emails: the ones every store needs
 179. [ ] Email vs WhatsApp for e-commerce notifications
@@ -227,7 +227,7 @@ Status: [x] written, [ ] to do. Posts 1-5 = batch 1.
 215. [ ] UGC ads: how to make them yourself
 216. [ ] How to script a 30-second ad
 217. [ ] Hooks: the first three seconds of an ad
-218. [ ] One ad, one objective
+218. [x] One ad, one objective
 219. [ ] How to test ads on a small budget
 220. [ ] When to kill an ad and when to wait
 221. [ ] Cost per lead vs cost per customer
