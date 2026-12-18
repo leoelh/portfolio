@@ -31,14 +31,14 @@
   </url>
   <url>
     <loc>https://mohamedelhayyany.com/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/"/>
   </url>
   <url>
     <loc>https://mohamedelhayyany.com/fr/blog/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/"/>
@@ -121,6 +121,34 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/churn-is-a-communication-problem/"/>
   </url>
   <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/client-aux-attentes-irrealistes/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/client-with-unrealistic-expectations/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/client-aux-attentes-irrealistes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/client-with-unrealistic-expectations/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/client-qui-ne-vient-jamais-aux-reunions/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/client-who-never-shows-up/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/client-qui-ne-vient-jamais-aux-reunions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/client-who-never-shows-up/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/client-who-never-shows-up/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/client-who-never-shows-up/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/client-qui-ne-vient-jamais-aux-reunions/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/client-who-never-shows-up/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/client-with-unrealistic-expectations/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/client-with-unrealistic-expectations/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/client-aux-attentes-irrealistes/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/client-with-unrealistic-expectations/"/>
+  </url>
+  <url>
     <loc>https://mohamedelhayyany.com/blog/close-150-saas-sales/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/close-150-saas-sales/"/>
@@ -177,6 +205,13 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/connect-whatsapp-and-shopify/"/>
   </url>
   <url>
+    <loc>https://mohamedelhayyany.com/blog/consultative-selling-explained/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/consultative-selling-explained/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/vente-consultative-expliquee/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/consultative-selling-explained/"/>
+  </url>
+  <url>
     <loc>https://mohamedelhayyany.com/fr/blog/conversations-de-renouvellement/</loc>
     <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/renewal-conversations/"/>
@@ -217,6 +252,20 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/de-escalation-techniques-for-clients/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/techniques-de-desescalade-clients/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/de-escalation-techniques-for-clients/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/decideur-ou-utilisateur/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/decision-maker-vs-user/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/decideur-ou-utilisateur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/decision-maker-vs-user/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/decision-maker-vs-user/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/decision-maker-vs-user/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/decideur-ou-utilisateur/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/decision-maker-vs-user/"/>
   </url>
   <url>
     <loc>https://mohamedelhayyany.com/blog/define-success-with-a-client/</loc>
@@ -275,6 +324,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/discovery-call-questions/"/>
   </url>
   <url>
+    <loc>https://mohamedelhayyany.com/blog/document-an-account-for-handover/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/document-an-account-for-handover/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/documenter-un-compte-client/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/document-an-account-for-handover/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/documenter-un-compte-client/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/document-an-account-for-handover/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/documenter-un-compte-client/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/document-an-account-for-handover/"/>
+  </url>
+  <url>
     <loc>https://mohamedelhayyany.com/blog/early-warning-signs-of-churn/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/early-warning-signs-of-churn/"/>
@@ -315,6 +378,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/follow-up-meta-lead-ads-fast/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/relance-leads-meta-ads/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/follow-up-meta-lead-ads-fast/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/former-les-clients-durablement/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/train-clients-so-they-remember/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/former-les-clients-durablement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/train-clients-so-they-remember/"/>
   </url>
   <url>
     <loc>https://mohamedelhayyany.com/fr/blog/formulaires-meta-ou-landing-page/</loc>
@@ -464,6 +534,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/net-revenue-retention-explained/"/>
   </url>
   <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/offres-de-retention-remises/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/save-offers-discounts/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/offres-de-retention-remises/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/save-offers-discounts/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/one-ad-one-objective/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/one-ad-one-objective/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/une-publicite-un-objectif/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/one-ad-one-objective/"/>
+  </url>
+  <url>
     <loc>https://mohamedelhayyany.com/blog/one-page-marketing-plan/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/one-page-marketing-plan/"/>
@@ -483,6 +567,13 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/cash-on-delivery-pros-and-cons/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/paiement-a-la-livraison-avantages-inconvenients/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/cash-on-delivery-pros-and-cons/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/passage-de-relais-vente-customer-success/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/sales-to-customer-success-handover/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/passage-de-relais-vente-customer-success/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/sales-to-customer-success-handover/"/>
   </url>
   <url>
     <loc>https://mohamedelhayyany.com/fr/blog/plan-marketing-une-page/</loc>
@@ -653,6 +744,20 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/sales-follow-up-cadence/"/>
   </url>
   <url>
+    <loc>https://mohamedelhayyany.com/blog/sales-to-customer-success-handover/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/sales-to-customer-success-handover/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/passage-de-relais-vente-customer-success/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/sales-to-customer-success-handover/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/save-offers-discounts/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/save-offers-discounts/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/offres-de-retention-remises/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/save-offers-discounts/"/>
+  </url>
+  <url>
     <loc>https://mohamedelhayyany.com/fr/blog/score-de-sante-client-simple/</loc>
     <lastmod>2026-12-17</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/simple-customer-health-score/"/>
@@ -709,11 +814,25 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/time-to-value-first-win/"/>
   </url>
   <url>
+    <loc>https://mohamedelhayyany.com/blog/train-clients-so-they-remember/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/train-clients-so-they-remember/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/former-les-clients-durablement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/train-clients-so-they-remember/"/>
+  </url>
+  <url>
     <loc>https://mohamedelhayyany.com/fr/blog/tunnel-meta-lead-ads-whatsapp/</loc>
     <lastmod>2026-12-16</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/tunnel-meta-lead-ads-whatsapp/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/whatsapp-lead-to-meeting-funnel/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/une-publicite-un-objectif/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/one-ad-one-objective/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/une-publicite-un-objectif/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/one-ad-one-objective/"/>
   </url>
   <url>
     <loc>https://mohamedelhayyany.com/blog/upselling-without-annoying-clients/</loc>
@@ -735,6 +854,27 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/upselling-without-annoying-clients/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/vente-additionnelle-sans-agacer/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/upselling-without-annoying-clients/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/vente-consultative-expliquee/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/consultative-selling-explained/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/vente-consultative-expliquee/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/consultative-selling-explained/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/blog/webhooks-explained-for-non-developers/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/webhooks-explained-for-non-developers/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/webhooks-expliques-simplement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/webhooks-explained-for-non-developers/"/>
+  </url>
+  <url>
+    <loc>https://mohamedelhayyany.com/fr/blog/webhooks-expliques-simplement/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://mohamedelhayyany.com/blog/webhooks-explained-for-non-developers/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://mohamedelhayyany.com/fr/blog/webhooks-expliques-simplement/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://mohamedelhayyany.com/blog/webhooks-explained-for-non-developers/"/>
   </url>
   <url>
     <loc>https://mohamedelhayyany.com/blog/what-does-a-technical-customer-success-manager-do/</loc>
