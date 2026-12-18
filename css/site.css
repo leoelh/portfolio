@@ -46,6 +46,11 @@
   --grid-size: 32px;
   --polaroid: #FFFFFF;
   --polaroid-ink: #17191C;
+  --polaroid-accent: #C72F1C;  /* coral TEXT on the white polaroid, 5.5:1 */
+  --player-bg: rgba(23, 25, 28, 0.92);   /* intro player overlay, both themes */
+  --player-ink: #F2F3F4;
+  --player-track: rgba(242, 243, 244, 0.25);
+  --player-screen: #0E0F11;
   --note-ink: #17191C;
   --note-coral: #FF4B32;
   --note-yellow: #FFF6B8;
@@ -769,6 +774,10 @@ main.home {
   margin-bottom: var(--space-6);
 }
 
+.hero__more {
+  margin: var(--space-4) 0 0;
+}
+
 /* The board, mobile layout: everything in normal flow */
 .board {
   position: relative;
@@ -835,6 +844,55 @@ main.home {
   color: var(--polaroid-ink);
   font: 700 30px / 1 var(--font-hand);
   text-align: center;
+}
+
+/* The intro polaroid: a link that opens the player (or the video itself
+   without JS). On a phone it sits under the main photo; the whole card
+   is the tap target. */
+.polaroid--video {
+  --r: 2deg;
+  display: block;
+  width: min(15rem, 80%);
+  margin-inline: auto;
+  color: var(--polaroid-ink);
+  text-decoration: none;
+}
+
+.polaroid--video .polaroid__photo {
+  display: block;
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+
+.polaroid--video .polaroid__caption {
+  color: var(--polaroid-accent);
+  font-size: 26px;
+}
+
+.polaroid--video .tape--grey {
+  right: auto;
+  left: -16px;
+  rotate: -38deg;
+}
+
+.play-dot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--brand);
+  box-shadow: var(--paper-shadow);
+}
+
+.play-dot svg {
+  width: 46%;
+  height: 46%;
+  margin-left: 8%;
+  fill: var(--polaroid);
 }
 
 .tape {
@@ -977,9 +1035,30 @@ main.home {
     font-size: 2.9cqw;
   }
 
+  /* In the empty left gap, between note 01 and note 03 */
+  .polaroid--video {
+    --r: -2deg;
+    left: 3.66%;
+    top: 35.5%;
+    width: 23.2%;
+    margin: 0;
+    padding-bottom: 5cqw;
+  }
+
+  .polaroid--video .polaroid__caption {
+    bottom: 1.3cqw;
+    font-size: 2.7cqw;
+  }
+
+  .play-dot {
+    width: 6.4cqw;
+    height: 6.4cqw;
+  }
+
   .tape { height: 3.2cqw; }
   .tape--coral { top: -1.6cqw; }
   .tape--grey { top: -0.8cqw; right: -2cqw; height: 2.7cqw; }
+  .polaroid--video .tape--grey { right: auto; left: -2cqw; }
 
   .notes {
     display: block;
@@ -1066,11 +1145,16 @@ main > .hero {
 
 .note {
   animation-duration: 0.3s, var(--f, 8s);
+}
+
+.note,
+.polaroid--video {
   transition: translate var(--dur-lift) var(--ease), rotate var(--dur-lift) var(--ease), scale var(--dur-lift) var(--ease);
 }
 
 .polaroid--main { --d: 0.1s; --f: 9s; --fd: -3s; }
 .polaroid--desk { --d: 0.3s; --f: 7.5s; --fd: -6s; }
+.polaroid--video { --d: 1.1s; --f: 7.8s; --fd: -2s; }
 .note--1 { --d: 0.55s; --f: 7s; --fd: -1s; }
 .note--2 { --d: 0.7s; --f: 8.5s; --fd: -5s; }
 .note--3 { --d: 0.85s; --f: 6.5s; --fd: -2.5s; }
@@ -1081,7 +1165,8 @@ main > .hero {
 }
 
 @media (hover: hover) {
-  .note:hover {
+  .note:hover,
+  .polaroid--video:hover {
     z-index: 3;
     translate: 0 -6px;
     rotate: 0deg;
@@ -1096,6 +1181,241 @@ main > .hero {
 .board__draw:nth-of-type(2) { --d: 1.25s; }
 .board__draw:nth-of-type(3) { --d: 1.3s; }
 .board__draw:nth-of-type(4) { --d: 1.35s; }
+
+/* ---------- Intro video player (home) ----------
+   One <dialog> per home page, opened by the hero button and the board
+   polaroid (site.js). Charcoal overlay in both themes. Opening fades the
+   overlay and scales the video from 96% to 100%; only opacity and
+   transform move. */
+html.is-locked {
+  overflow: hidden;
+  scrollbar-gutter: stable;
+}
+
+.player {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: var(--space-8) var(--gutter);
+  border: 0;
+  background: var(--player-bg);
+  color: var(--player-ink);
+  opacity: 0;
+  transition: opacity 0.26s var(--ease);
+}
+
+.player[open] {
+  display: grid;
+  place-items: center;
+}
+
+.player::backdrop {
+  background: transparent;
+}
+
+.player.is-open {
+  opacity: 1;
+}
+
+.player__box {
+  width: min(100%, 1100px, calc((100vh - 12rem) * 16 / 9));
+  width: min(100%, 1100px, calc((100dvh - 12rem) * 16 / 9));
+  transform: translateY(var(--dy, 0px)) scale(0.96);
+  transition: transform 0.26s var(--ease);
+}
+
+.player.is-open .player__box {
+  transform: translateY(var(--dy, 0px)) scale(1);
+}
+
+.player.is-dragging,
+.player.is-dragging .player__box {
+  transition: none;
+}
+
+.player__frame {
+  position: relative;
+}
+
+.player__video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+  background: var(--player-screen);
+  object-fit: contain;
+  cursor: pointer;
+}
+
+/* The big play or pause sign that flashes when the video is tapped */
+.player__flash {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--player-bg);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.player__flash svg {
+  display: none;
+  width: 50%;
+  height: 50%;
+  fill: var(--brand);
+}
+
+.player__flash.is-play .i-play,
+.player__flash.is-pause .i-pause {
+  display: block;
+}
+
+.player__flash.is-play .i-play {
+  margin-left: 8%;
+}
+
+.player__flash.is-on {
+  animation: player-flash 0.6s var(--ease) both;
+}
+
+@keyframes player-flash {
+  0% { opacity: 0; transform: scale(0.8); }
+  25% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.12); }
+}
+
+/* Thin coral progress bar under the video: click or drag to seek */
+.player__seek {
+  position: relative;
+  height: 1.5rem;
+  margin-top: var(--space-1);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.player__seek::before,
+.player__fill {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+  background: var(--player-track);
+}
+
+.player__fill {
+  background: var(--brand);
+  transform-origin: 0 50%;
+  transform: scaleX(var(--p, 0));
+}
+
+.player__knob {
+  position: absolute;
+  inset: 0;
+  transform: translateX(calc(var(--p, 0) * 100%));
+  pointer-events: none;
+}
+
+.player__knob::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.player__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.player__time {
+  font: 500 var(--fs-xs) / 1 var(--font-mono);
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.player__btn,
+.player__close {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--player-ink);
+  cursor: pointer;
+}
+
+.player__btn svg,
+.player__close svg {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: currentColor;
+}
+
+.player__toggle .i-pause,
+.player.is-playing .player__toggle .i-play {
+  display: none;
+}
+
+.player.is-playing .player__toggle .i-pause {
+  display: block;
+}
+
+.player__fs {
+  margin-left: auto;
+}
+
+.player__close {
+  position: absolute;
+  top: max(var(--space-3), env(safe-area-inset-top));
+  right: var(--space-3);
+  background: var(--player-track);
+}
+
+@media (hover: hover) {
+  .player__btn:hover,
+  .player__close:hover { color: var(--brand); }
+}
+
+/* On a phone the video fills the screen width */
+@media (max-width: 47.99rem) {
+  .player {
+    padding-inline: 0;
+  }
+
+  .player__box {
+    width: 100%;
+  }
+
+  .player__video {
+    border-radius: 0;
+  }
+
+  .player__seek,
+  .player__bar {
+    margin-inline: var(--space-3);
+  }
+}
 
 .numbers {
   display: grid;

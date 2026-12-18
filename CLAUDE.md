@@ -39,9 +39,10 @@ When compacting, keep only: current task, decisions made, files changed, and ope
   The home pages load Caveat 600 and 700, together with Inter Tight 900
   for the note numbers; the about pages load Caveat 700 only.
 - One shared stylesheet, `css/site.css`, and one small script, `js/site.js`.
-  `site.js` does the theme toggle, the mobile menu and the motion below
-  (scroll reveal, count-up, hero parallax, footprint trail). Do not grow
-  it into anything else without asking.
+  `site.js` does the theme toggle, the mobile menu, the motion below
+  (scroll reveal, count-up, hero parallax, footprint trail) and the
+  home intro video player (approved by the owner). Do not grow it into
+  anything else without asking.
 - Links are root-relative clean URLs (`/about/`, `/fr/about/`). The site is
   previewed through a local server, not by double-clicking a file.
 - Mobile first, correct at 375px.
@@ -61,8 +62,13 @@ When compacting, keep only: current task, decisions made, files changed, and ope
   - **Home hero:** the entrance (polaroids and notes pop in, dotted
     lines draw, under 2 seconds, once). Then the pieces float a few
     pixels on slow loops, the board follows the mouse by a few pixels
-    (wide screens with a mouse only), and a note lifts and straightens
-    on hover.
+    (wide screens with a mouse only), and a note or the intro polaroid
+    lifts and straightens on hover.
+  - **Intro video player (home):** the hero button and the board's
+    intro polaroid open one `<dialog>`. The overlay fades in and the
+    video scales from 96% to 100%; a tap on the video flashes a coral
+    play or pause sign for 0.6s. `preload="none"`: no video downloads
+    until the player is opened, then 720p under 900px wide, 1080p above.
   - **Home playbook:** five sticky notes on grid paper land one after
     another (80ms apart) as they scroll in, and lift and straighten on
     hover like the hero notes. They do not float.
@@ -268,7 +274,10 @@ declared once.
 the board is FIXED and keeps its colour in dark mode: `--polaroid`,
 `--polaroid-ink`, `--note-ink` (#17191C), `--note-coral`,
 `--note-yellow`, `--note-white`, `--note-blue`, `--note-peach`
-(#FFD3C9, playbook only), `--tape-coral`, `--tape-grey`. The home
+(#FFD3C9, playbook only), `--tape-coral`, `--tape-grey`, and
+`--polaroid-accent` (#C72F1C, the coral "Watch my intro" caption on the
+white polaroid). The intro player overlay is FIXED too: `--player-bg`,
+`--player-ink`, `--player-track`, `--player-screen`. The home
 playbook notes use the same FIXED tokens. The dotted lines use `--text`.
 
 **The contact band** uses `--ink-bg`: charcoal (`--text`) in light, and

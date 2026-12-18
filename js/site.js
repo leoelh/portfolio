@@ -1,5 +1,6 @@
-/* site.js: theme toggle, mobile menu and motion (scroll reveal, count-up,
-   hero parallax, home footprint trail). No libraries.
+/* site.js: theme toggle, mobile menu, motion (scroll reveal, count-up,
+   hero parallax, home footprint trail) and the home intro video player.
+   No libraries.
    The saved theme is applied earlier, by the small inline script in each
    page's <head>, so the page never flashes the wrong colours.
    Motion only ever changes transform and opacity. By the owner's choice
@@ -411,8 +412,191 @@
     }, { passive: true });
   }
 
+  /* ---------- Intro video player (home) ----------
+     One <dialog> per home page, opened by every [data-intro] link (the
+     hero button and the board polaroid). Without JS those links simply
+     open the video file. Nothing loads before the first open: the source
+     is chosen then (720p under 900px wide, 1080p above) and it plays with
+     sound right away, inside the tap. Closing pauses and keeps the place. */
+  function intro() {
+    var dlg = document.querySelector('.player');
+    var triggers = document.querySelectorAll('[data-intro]');
+    if (!dlg || !triggers.length || typeof dlg.showModal !== 'function') return;
+    var video = dlg.querySelector('video');
+    var box = dlg.querySelector('.player__box');
+    var seek = dlg.querySelector('.player__seek');
+    var toggleBtn = dlg.querySelector('.player__toggle');
+    var fsBtn = dlg.querySelector('.player__fs');
+    var closeBtn = dlg.querySelector('.player__close');
+    var flash = dlg.querySelector('.player__flash');
+    var now = dlg.querySelector('.player__now');
+    var total = dlg.querySelector('.player__dur');
+    var T = { play: dlg.getAttribute('data-play'), pause: dlg.getAttribute('data-pause'), of: dlg.getAttribute('data-of') };
+    var opener = null;
+    var closing = 0;
+    var dragging = false;
+    var raf = 0;
+
+    function clock(s) {
+      s = Math.max(0, Math.floor(s || 0));
+      return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    }
+    function dur() {
+      return isFinite(video.duration) && video.duration > 0 ? video.duration : parseFloat(seek.getAttribute('aria-valuemax'));
+    }
+    function paint() {
+      var d = dur();
+      var c = video.currentTime || 0;
+      seek.style.setProperty('--p', d ? Math.min(1, c / d).toFixed(4) : 0);
+      now.textContent = clock(c);
+      seek.setAttribute('aria-valuenow', Math.floor(c));
+      seek.setAttribute('aria-valuetext', clock(c) + ' ' + T.of + ' ' + clock(d));
+    }
+    function tick() {
+      paint();
+      raf = video.paused ? 0 : requestAnimationFrame(tick);
+    }
+    function state() {
+      var on = !video.paused && !video.ended;
+      dlg.classList.toggle('is-playing', on);
+      toggleBtn.setAttribute('aria-label', on ? T.pause : T.play);
+      if (on && !raf) raf = requestAnimationFrame(tick);
+    }
+    function showFlash(kind) {
+      flash.classList.remove('is-play', 'is-pause', 'is-on');
+      void flash.offsetWidth;
+      flash.classList.add('is-' + kind, 'is-on');
+    }
+    function play() {
+      var p = video.play();
+      if (p && p.catch) p.catch(state);
+    }
+    function togglePlay() {
+      if (video.paused || video.ended) { play(); showFlash('play'); }
+      else { video.pause(); showFlash('pause'); }
+    }
+    function seekBy(s) {
+      video.currentTime = Math.min(dur(), Math.max(0, (video.currentTime || 0) + s));
+      paint();
+    }
+    function seekAt(clientX) {
+      var r = seek.getBoundingClientRect();
+      video.currentTime = Math.min(1, Math.max(0, (clientX - r.left) / r.width)) * dur();
+      paint();
+    }
+
+    function open(e) {
+      e.preventDefault();
+      opener = e.currentTarget;
+      if (closing) { clearTimeout(closing); closing = 0; }
+      if (!video.getAttribute('src')) {
+        video.src = video.getAttribute(window.innerWidth < 900 ? 'data-sm' : 'data-lg');
+      }
+      if (!dlg.open) {
+        root.classList.add('is-locked');
+        dlg.showModal();
+        void dlg.offsetWidth;
+      }
+      dlg.classList.add('is-open');
+      toggleBtn.focus();
+      play();
+    }
+    function close() {
+      if (!dlg.open || closing) return;
+      video.pause();
+      dlg.style.opacity = '';
+      dlg.classList.remove('is-open');
+      closing = setTimeout(function () { closing = 0; dlg.close(); }, 270);
+    }
+
+    /* However the dialog closes, tidy up and hand focus back. */
+    dlg.addEventListener('close', function () {
+      clearTimeout(closing);
+      closing = 0;
+      video.pause();
+      dlg.classList.remove('is-open', 'is-dragging');
+      dlg.style.opacity = '';
+      box.style.removeProperty('--dy');
+      root.classList.remove('is-locked');
+      if (opener) opener.focus({ preventScroll: true });
+    });
+
+    each(triggers, function (a) { a.addEventListener('click', open); });
+    closeBtn.addEventListener('click', close);
+    /* Escape */
+    dlg.addEventListener('cancel', function (e) { e.preventDefault(); close(); });
+    /* A tap on the dark overlay, outside the video and its controls */
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    video.addEventListener('click', togglePlay);
+    toggleBtn.addEventListener('click', togglePlay);
+    fsBtn.addEventListener('click', function () {
+      if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+      else if (video.requestFullscreen) video.requestFullscreen();
+      else if (video.webkitRequestFullscreen) video.webkitRequestFullscreen();
+      else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    });
+
+    ['play', 'pause', 'ended'].forEach(function (n) { video.addEventListener(n, state); });
+    video.addEventListener('timeupdate', function () { if (!raf) paint(); });
+    video.addEventListener('loadedmetadata', function () {
+      seek.setAttribute('aria-valuemax', Math.round(dur()));
+      total.textContent = clock(dur());
+      paint();
+    });
+
+    /* Seek: click or drag along the bar */
+    seek.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      if (seek.setPointerCapture) seek.setPointerCapture(e.pointerId);
+      seekAt(e.clientX);
+    });
+    seek.addEventListener('pointermove', function (e) { if (dragging) seekAt(e.clientX); });
+    seek.addEventListener('pointerup', function () { dragging = false; });
+    seek.addEventListener('pointercancel', function () { dragging = false; });
+
+    /* Keyboard: Space plays or pauses, the arrows seek 5 seconds. A
+       focused button keeps its own Space (it is the button's click). */
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === ' ' || e.key === 'Spacebar') {
+        if (e.target.tagName === 'BUTTON') return;
+        e.preventDefault();
+        togglePlay();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        seekBy(e.key === 'ArrowLeft' ? -5 : 5);
+      }
+    });
+
+    /* Phones: swipe down to close. The video follows the finger. */
+    var y0 = null;
+    var dy = 0;
+    dlg.addEventListener('touchstart', function (e) {
+      y0 = e.touches.length === 1 && !e.target.closest('.player__seek') ? e.touches[0].clientY : null;
+      dy = 0;
+    }, { passive: true });
+    dlg.addEventListener('touchmove', function (e) {
+      if (y0 === null) return;
+      dy = Math.max(0, e.touches[0].clientY - y0);
+      dlg.classList.add('is-dragging');
+      box.style.setProperty('--dy', dy.toFixed(0) + 'px');
+      dlg.style.opacity = String(Math.max(0.4, 1 - dy / 500));
+    }, { passive: true });
+    dlg.addEventListener('touchend', function () {
+      if (y0 === null) return;
+      y0 = null;
+      dlg.classList.remove('is-dragging');
+      if (dy > 90) {
+        close();
+      } else {
+        dlg.style.opacity = '';
+        box.style.removeProperty('--dy');
+      }
+    });
+  }
+
   reveal();
   countUp();
   parallax();
   trail();
+  intro();
 })();
