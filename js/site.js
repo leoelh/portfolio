@@ -287,11 +287,16 @@
 
     function build() {
       var W = main.clientWidth;
-      var H = main.scrollHeight;
       var board = main.querySelector('.board');
       var band = main.querySelector('.contact-band');
       var first = main.querySelector('.home > .section');
       if (!board || !band || !first) return;
+      /* The layer is sized to the content it walks through (it ends at
+         the contact band), never to main's scrollHeight: that would
+         include the layer itself, so once the page got shorter (fonts,
+         images, the phone toolbar) the old height stayed and left empty
+         space to scroll past the footer. */
+      var H = pos(band).y + band.offsetHeight;
 
       var cs = getComputedStyle(first);
       var fx = pos(first).x;
